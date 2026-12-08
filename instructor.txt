@@ -1,0 +1,91 @@
+INSTRUCTOR CHANGES
+==================
+Project: The Art of Album Covers (capstone_santos_aguilera)
+Date: November 19, 2026
+Made with: Claude Code (AI assistant)
+
+Files changed: css/style.css, index.html, about.html, gallery.html,
+media.html, contact.html
+Files not changed: js/script.js, citation.txt, feedback-log.txt, all images,
+index_old.html, css/style_old.css, js/script_old.js
+
+
+WHY THE PAGE LOOKED BROKEN
+--------------------------
+css/style.css had the tokens and a few hero rules, but no styles for the
+header, navigation, buttons, cards, or footer. Also, no page loaded
+js/script.js, so the menu button did nothing.
+
+
+CHANGES TO css/style.css
+------------------------
+1. Added a reset (box-sizing, margin 0, images never wider than their box)
+   so the spacing tokens control all the spacing.
+2. Added the missing styles: header, logo, navigation, mobile menu button,
+   buttons (.btn, .btn--ghost, .btn--small), cards, and footer.
+   All of them use the existing color, type, and spacing tokens.
+3. Added four new tokens: --color-surface, --radius, --shadow, --ease.
+4. Fixed the eyebrow that was not centered (the question in citation.txt).
+   Cause: p { max-width: 65ch } made the paragraph box narrower than its
+   parent, and the box sat on the left. text-align only centers the text
+   inside the box. Fix: margin-inline: auto on .eyebrow centers the box.
+5. Hero: added isolation: isolate so the image and overlay (negative
+   z-index) stay inside the hero. The text is now centered vertically.
+   Overlay changed from 0.5 to 0.6 opacity for text contrast.
+6. Eyebrow font-weight changed from 600 to 700. Only 400 and 700 are loaded
+   from Google Fonts.
+7. Card image frames are square (aspect-ratio 1 / 1) because the card
+   images are 400 x 400. Nothing gets cropped.
+8. The whole card is clickable (.card__link::after covers the card).
+9. Added visible keyboard focus outlines and a prefers-reduced-motion rule.
+
+
+CHANGES TO ALL FIVE HTML PAGES
+------------------------------
+1. Added <script src="js/script.js"></script> before </body>.
+2. Added the two <span class="menu-toggle__bar"> bars inside the menu
+   button. The button was empty, so nothing showed on phones.
+3. aria-current="page" is now on each page's own link. Before, every page
+   marked Home as the current page.
+4. Footer: the menu and the credits moved inside the
+   <div class="container footer__grid"> so they line up in three columns.
+   The credits are wrapped in <div class="footer__credits">.
+
+
+CHANGES TO index.html ONLY
+--------------------------
+1. Swapped the alt text on cards 02 and 03. Each one had the description
+   of the other image.
+2. Wrapped the three cards in
+   <section class="cards"> > <div class="container"> > <div class="grid">.
+3. Added <h2>Start Exploring</h2> above the cards so the headings do not
+   skip from h1 to h3. The wording is a placeholder; change it.
+4. Removed the three empty sections at the bottom (symbolism, colors,
+   covers). Each one added a tall blank band. Their comments are still
+   there.
+
+
+CHANGES TO about.html, gallery.html, media.html, contact.html
+-------------------------------------------------------------
+1. Fixed the header logo class: logo_icon -> logo__icon (two underscores).
+   With the typo the 2000px logo had no size limit and filled the page.
+2. Fixed the <title>. About, Media, and Contact all said "Gallery".
+3. Footer logo link changed from #hook to index.html. The #hook id only
+   exists on the home page.
+4. Wrapped the "Coming soon" heading in <div class="container"> so it does
+   not touch the edge of the screen.
+
+
+STILL TO DO (NOT CHANGED)
+-------------------------
+1. images/card_two_by_fer.png reads "ICONIC BY DESING". The typo is in the
+   image, so it needs to be fixed in Canva and exported again. Then update
+   the alt text to match.
+2. Card 01 alt text is a copy of the logo alt text. It does not describe
+   card_one_by_fer.png, which shows the word EXAMPLES and a vinyl record.
+3. About, Gallery, Media, and Contact are still "Coming soon" pages.
+4. citation.txt: add this AI use (Claude Code, what it changed) to the
+   AI USE section. 
+5. feedback-log.txt: add an entry for this round.
+6. Mobile menu: open the site in a narrow window and click the menu button
+   once to confirm it opens and closes. It was not click-tested.

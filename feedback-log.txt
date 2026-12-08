@@ -1,0 +1,72 @@
+FEEDBACK LOG
+============
+(Put this file in the root of your capstone_lastname folder, next to index.html.
+ Add one entry for every feedback item, every round. A reasoned "I disagree because..." counts.)
+
+ROUND: Proposal feedback
+
+Feedback: Your Part 4 table columns slipped: h1 shows size 30px, weight "44px," and line height "700 1.1." Separate them: size in px, weight as 400 or 700, line height as a plain number. Then write your "How my scale creates hierarchy" answer, which is still a placeholder.
+
+In Part 5, your max content width and section spacing rows got tangled: the padding values sit in the max width row, and section spacing is still a placeholder. Give the layout one max width in px, and name which token handles section spacing.
+
+Proofread: "Desing" and "goof album cover" slipped through.
+
+File: proposal_santos_aguilera
+
+Feedback: Finish the section that are not finish and fix mixed up parts of 4 and 5. Also proofread. 
+What I changed: I change the mixed sections, finish the unfinished sections, and proofread. 
+File: proposal_santos_aguilera
+
+
+Date: November 23, 2026
+Changes Completed:
+Applied instructor feedback using Claude Code. 
+Added responsive navigation and mobile menu support.
+Fixed header, card layout, and footer structure. 
+Improved accessibility through focus styles, heading hierarchy, and ARIA attributes. 
+Added AI-use documentation to citation.txt.
+Test mobile menu functionality
+
+December 07, 2026
+File: citation
+
+Date: December 07, 2026
+
+After receiving feedback, I reviewed my project and began addressing the recommended changes.
+Completed Changes
+
+Citations and Documentation
+
+- Added missing citations throughout the Media page.
+- Added missing AI-use disclosures and documentation comments.
+- Added the exact prompts used with Microsoft Copilot where required.
+
+Accessibility
+File: All of html
+- Updated the alternative text for the logo in the header.
+- Updated the alternative text for the logo in the footer to improve accessibility and clarity.
+
+File: css.style
+Contrast: white text on your lime buttons (#c0e052) is 1.5:1. Use #111111 text instead, which gives 12.6:1.
+-This is not addressed  as root color change, that lime color is not longer in use
+Grammar
+File: media.HTML
+-Fix small typo: "from my perspective, no Ciel's" should be "not Ciel's."
+
+Links
+File: contact.html, media.html, gallery.html, and about.html
+-I notice all of them have index.html as home page: fixed so each of them have them have their actually current page.  
+
+Remaining Tasks:
+12/04/26
+Align text on about section
+3. Wrap each image in a ‹figure› with a ‹figcaption›.
+5. A ‹ul› and an ‹ol› would add a nice layer of information.
+The hero and halo dividers create very tall empty areas. A shorter hero and less space between chapters will keep your photos on screen.
+
+Images Folders needs to be reduce: or a new page is create.
+ 
+ 12/07/2026
+Spacing idea: a shorter media hero will bring your first video up onto the screen sooner.
+
+

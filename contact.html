@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciel in Disguise - Contact</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <!--My HEADER and class logo section-->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+
+            <!-- AI use: Gemini, 12 07, 2026.
+     Prompt:" "How can I improve my grammar for this alt for accessibility?; I took some of the advice and re-wrote it-->
+            <img class="logo__icon" src="images/logo3_by_fer.png"
+                alt="Ciel logo featuring a small silver bird perched above gothic lettering reading Ciel, enclosed within an organic, liquid-chrome ring on a black background.">
+
+            <span class="logo__text">Ciel in Disguise</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span class="menu-toggle__bar"></span>
+            <span class="menu-toggle__bar"></span>
+        </button>
+
+        <!-- Main site navigation -->
+        <nav class="site" id="site-nav" aria-label="main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="media.html">Media</a></li>
+                <li><a href="contact.html" class="btn btn--small" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero-contact" id="hook">
+
+            <div class="container">
+                <div class="hero__content stack">
+
+                    <p class="eyebrow"><i>Final Chapter</i></p>
+
+                    <h1 class="hero-title">
+                        With Stars in my <span class="accent">Eyes</span>
+                    </h1>
+
+                    <p class="lead">
+                        I cry for you, my dear.
+                    </p>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!--Ciel Dialogue with the visitor.-->
+        <section class="contact-note">
+
+            <!-- ========================================
+     MARY IMAGE
+     Created by Fer.
+
+     Decorative artwork used to
+     reinforce themes of heaven,
+     memory, and reflection.
+======================================== -->
+
+            <figure class="sacred-image">
+
+                <img src="images2/mary_by_fer.JPG"
+                    alt="White statue of the Virgin Mary surrounded by blooming pink azalea bushes and green foliage in front of a tan brick wall.">
+
+                <figcaption>
+                    A quiet reminder that comfort
+                    can be found in difficult moments.
+                </figcaption>
+
+            </figure>
+
+            <p class="eyebrow">Dear Reader</p>
+
+            <div class="reader-star" aria-hidden="true"> ✦ ☾ ✦  </div>
+
+            <h2>Leave Something Behind</h2>
+
+            <p class="contact-note-text">
+                Not every message needs an answer.
+                Some messages ask questions. Others hold memories.
+                This space welcomes both.
+            </p>
+
+        </section>
+
+        <!--Contact Ciel, they might respond or no?-->
+        <section>
+            <div class="container">
+
+                <p class="eyebrow">Letter to Heaven</p>
+
+            <div class="reader-star" aria-hidden="true">  ☾   </div>
+
+
+                <h2 class="hero-title">
+                    Send a Message to Ciel
+                </h2>
+
+                <p class="contact-intro">
+                    Fill in the blanks. Perhaps you'll receive an answer. Perhaps not.
+                </p>
+
+
+                <p class="contact-whisper">
+                    Some letters are written to be answered.
+                    Others are written simply because they needed to exist.
+                </p>
+                <!-- The letter is a form. Formspree sends it to my email. Change YOUR_FORM_ID to the code from your own Formspree form -->
+                <form class="letter" action="https://formspree.io/f/mppqdleg" method="post">
+                    <p>Dear Ciel,</p>
+                    <!-- The blanks sit inside the sentences. aria-label tells a screen reader what each blank is for -->
+                    <p>My name is
+                        <input type="text" name="name" aria-label="Your name" placeholder="your name"
+                            autocomplete="name" required>
+                        and I am writing because
+                        <select name="reason" aria-label="Why you are writing">
+                            <option>I have a question</option>
+                            <option>I like your art vision</option>
+                            <option>I want to learn more about Yuno</option>
+                        </select>
+                    </p>
+                    <p>Here is what I want to say:</p>
+                    <textarea name="message" aria-label="Your message" rows="4" required></textarea>
+                    <p>Please write back to me at
+                        <input type="email" name="email" aria-label="Your email address" placeholder="your email"
+                            autocomplete="email" required>
+                    </p>
+                    <p>Sincerely,</p>
+                    <button type="submit">Sign and send</button>
+                </form>
+            </div>
+
+            <!-- ========================================
+     JESUS IMAGE
+     Created by Fer.
+
+     Decorative artwork used to
+     accompany the final reflection
+     of the Contact page.
+======================================== -->
+
+            <figure class="sacred-image sacred-image--end">
+
+                <img src="images2/jesus_by_fer.JPG"
+                    alt="Wall-mounted statue of the Risen Christ in a cream robe and red cloak with arms raised, flanked by white fabric drapes and a banner depicting the Lamb of God with golden rays">
+
+                <figcaption>
+                    Heaven is not always above us.
+                    Sometimes it is found within us.
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+        <!--An end should not be bitter but sweet: Ciel goodbyes!-->
+        <section class="contact-ending">
+
+            <p class="eyebrow">One Last Thought</p>
+
+            <blockquote>
+                Perhaps we will meet again
+                in another photograph,
+                another memory,
+                another version of ourselves.
+            </blockquote>
+
+        </section>
+
+    </main>
+
+    <!--======FOOTER======-->
+    <footer class="site-footer">
+
+        <!-- Logo and Site Name -->
+        <div class="footer-brand">
+            <!--#Top will take people to the top of the page-->
+            <a href="#top" class="footer-brand-link">
+
+                <img src="images/logo3_by_fer.png"
+                    alt="Ciel logo featuring a small silver bird perched above gothic lettering reading Ciel, enclosed within an organic, liquid-chrome ring on a black background."
+                    class="footer-logo">
+
+                <h3>Ciel in Disguise</h3>
+
+            </a>
+
+        </div>
+
+        <!-- Navigation Links in footer -->
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="media.html">Media</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <!-- Credits; name, and class-->
+        <div class="footer-info">
+            <p>Designed by Fer</p>
+            <p>ITD 110</p>
+            <p>&copy; 2026 Ciel</p>
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

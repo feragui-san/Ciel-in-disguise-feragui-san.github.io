@@ -1,0 +1,282 @@
+Ciel in Disguise: Citations and AI Use Disclosure
+
+//STARTING POINT//
+-The website was built using the ITD 110 CSS Design Template as a starting point.
+-I reused the provided `script.js` file and added my own comments and modifications where needed.
+
+JavaScript features reused from the course template:
+- Navigation menu controls
+- Open and close mobile navigation menu
+- Toggle menu when button is clicked
+- Close menu after a navigation link is selected
+- Allow the Escape key to close the menu
+- Reset the menu when switching to desktop view
+
+I used the provided template structure to understand how website components should be organized and then modified the code to fit my own project.
+
+
+//ABOUT PAGE//
+
+ Visual Playground
+
+Code from Visual Playground by Dr. G was used as a starting point for:
+
+- Timeline section
+- Split Image section
+- Fun Facts section
+- Glassmorphism-style cards
+
+All sections were modified and customized for the Ciel in Disguise project.
+
+//Copilot – About Page Visual Design//
+
+Date: November 30, 2026
+
+Use: Helped improve the visual appearance of the About page.
+
+Prompts:
+- "How can I improve my visual aesthetic?"
+- "What would be a recommended color for my background?"
+- "Teach me how to build a timeline using semantic HTML and CSS."
+- "How can I make my timeline feel less basic?"
+- "How can I add celestial imagery to my timeline while keeping the design professional?"
+- "How can I style timeline dates so they feel more like memories and journal entries rather than labels?"
+
+What I did:
+I used the suggestions to:
+- Improve timeline styling
+- Improve timeline typography
+- Add celestial-inspired visual elements
+- Improve spacing and visual hierarchy
+- Improve color consistency
+- Organize memories into a timeline format
+
+The code from the Split Image, Timeline, Featured Pioneer, and Fun Facts sections originated from Visual Playground by Dr. G and was later modified by me with Copilot assistance.
+
+Date: December 07, 2026
+Prompts:
+- "How can I improve the spacing and alignment on my About page?"
+- "How can I make my timeline feel less basic?"
+- "How can I style my timeline dates to look more like memories and journal entries?"
+What I Did:
+- Improved alignment and spacing throughout the About page.
+- Refined the timeline layout and visual hierarchy.
+- Updated timeline styling and typography to better match the overall website aesthetic.
+
+//HOME PAGE//
+
+Copilot – Hero Section
+Date: December 04, 2026
+Use: Assisted with creating an atmospheric hero section.
+Prompt:
+"Teach me how to create an atmospheric hero section using radial gradients and subtle visual effects."
+What I did:
+I used the concepts to create:
+- Halo effects
+- Radial gradients
+- Hero composition
+- Atmospheric visual styling
+
+Copilot – Homepage Cards
+Date: November 24, 2026
+Use Assisted with homepage card layouts.
+
+Prompt:
+"Teach me how to create responsive cards with hover effects and image overlays."
+What I did:
+I modified the suggestions to fit my visual theme and adjusted spacing, hover effects, and overlays.
+
+Copilot – Split Layout
+Date December 01, 2026
+Use: Assisted with layout improvements.
+Prompt:
+"How can I create a split-screen layout that stacks correctly on phones and tablets?"
+What I did:
+I customized the layout for my website and adjusted responsiveness for mobile devices.
+
+ //GALLERY PAGE//
+
+Copilot – Gallery Hero
+Date: November 30, 2026
+Use: Assisted with creating the hero background.
+Prompt:
+"Teach me how to make a hero background that looks like a faded semi-circle."
+What I did:
+I modified the colors, gradients, and positioning to create my own version that matched the website.
+
+Copilot – Animated Halos
+Date: November 30, 2026
+Use: Assisted with animated chapter halos.
+Prompt:
+"Teach me how to make my halos move and how to make my images look disorganized."
+What I did:
+I created and customized the halo effects, positioning, scrapbook-style layouts, and chapter transitions.
+
+Copilot – JavaScript Interaction
+Date: November 30, 2026
+
+Use: Assisted with clickable image interactions.
+Prompt:
+"How do I make JavaScript update text when an image is selected?"
+What I did:
+I followed the examples provided, adapted the code to my project, and customized the content and layout.
+
+Date: December 07 2026 
+
+Prompts:
+- "How can I reduce the empty space created by my halo dividers?"
+- "How can I improve visual flow between photography chapters?"
+What I Did:
+- Reduced spacing between halo dividers and chapter sections.
+- Improved the visual flow between photography collections.
+- Adjusted spacing so more images remain visible without excessive scrolling.
+
+//MEDIA PAGE//
+Copilot – Video Layout Improvements
+Date: December 4, 2026
+Use: Assisted with responsive video layouts.
+Prompt:
+"How can I create alternating text and video layouts that remain responsive?"
+What I did:
+I customized the layout to match my project's visual style and adjusted spacing across devices.
+
+Copilot – Typography and Quotes
+Date: December 1, 2026
+Use: Assisted with quote sections and typography.
+Prompt:
+"How can I improve spacing and typography for a quote section?"
+What I did:
+I modified the layout, spacing, and text presentation to fit the website theme.
+
+Date: December 07. 2026
+Prompt:
+- "How can I improve spacing so visitors see content sooner when entering the page?"
+What I Did:
+- Reviewed hero spacing and content positioning.
+- Adjusted layouts to help media content appear higher on the page.
+
+
+// CONTACT PAGE //
+
+ Copilot – Contact Form Design
+Date: December 5, 2026
+Use: Assisted with styling the contact form.
+Prompt:
+"What can I improve from this (put the code suing colors to match my website that i got from Dr.G contact page for the handwriting letter) for my website?"
+
+What I did:
+I customized the design, colors, spacing, and accessibility features to fit the Letters to Heaven theme.
+
+Copilot – Contact Page Visual Storytelling
+Date: December 4, 2026
+Use: Assisted with integrating religious artwork into the page.
+Prompt:
+"How can I incorporate religious artwork into my website as visual storytelling rather than decoration?"
+What I did:
+I used the suggestions to create meaningful placement, captions, and visual flow between the images and the rest of the page.
+
+
+Prompts:
+- "How can I reduce excessive spacing on my Contact page?"
+- "How can I create a celestial divider between sections?"
+- "How can I improve spacing between images and text sections?"
+What I Did:
+- Reduced excessive spacing between sections.
+- Adjusted spacing between sacred artwork and the ending quote.
+- Improved alignment of Contact page text.
+- Added a decorative celestial star divider to strengthen the visual storytelling and heavenly theme of the page.
+
+// CSS ORGANIZATION //
+ Copilot – CSS Architecture
+Date: November 30, 2026
+Use: Assisted with reorganizing the stylesheet.
+Prompt:
+"Teach me how to organize a large CSS file using sections such as Tokens, Base Styles, Layout Utilities, Global Components, Home Page, History Page, Gallery Page, Media Page, Contact Page, Responsive Rules, and Motion."
+What I did:
+I reorganized my stylesheet into:
+1. Tokens
+2. Base Styles
+3. Layout Utilities
+4. Global Components
+5. Home Page
+6. History Page
+7. Gallery Page
+8. Media Page
+9. Contact Page
+10. Responsive Rules
+11. Motion
+I also added documentation comments throughout the stylesheet.
+
+// ACCESSIBILITY//
+ Gemini – Alt Text
+ Date: December 7, 2026
+Use: Helped improve accessibility wording.
+Prompt:
+"How can I improve my grammar for this alt text for accessibility?"
+Applied To:
+- Logo images
+- Hero images
+- Card images
+- Gallery images
+
+Copilot – Accessibility Improvements
+Date: November 30, 2026
+Prompts:
+- "How can I improve accessibility on my website?"
+- "How can I create visible keyboard focus styles?"
+What I did:
+I added:
+- Alt text improvements
+- Keyboard focus states
+- Semantic HTML improvements
+- Reduced-motion support
+- Improved heading hierarchy
+
+//CLAUDE CODE//
+ Website Improvements
+Date: November 19, 2026
+Use: Improve structure, styling, accessibility, and responsive design based on feedback.
+Changes made with assistance:
+- Added CSS reset
+- Added missing component styling
+- Added CSS variables
+- Fixed eyebrow alignment
+- Improved hero structure
+- Improved accessibility
+- Improved responsive design
+- Added mobile navigation behavior
+- Added JavaScript file references
+- Corrected heading hierarchy
+- Improved footer structure
+- Improved card layouts
+Note: I reviewed all recommendations and removed changes that were no longer needed for my final design.
+
+//IMAGES//
+All photographs and original project images were created by me using Canva and my own photography unless otherwise noted.
+
+// VIDEOS //
+
+All videos included in the project were created, edited, or selected by me for educational purposes.
+
+//LINKS//
+
+No external links are currently included in the final project.
+
+// FONTS //
+
+Google Fonts:
+
+- Playfair Display
+- Source Sans 3
+
+Used throughout the project for typography and visual hierarchy.
+
+//Visual Storytelling and Atmosphere//
+Date: December 07, 2026
+Prompts:
+- "How can I create small heavenly details that connect the pages together?"
+- "What small design details can reinforce the atmosphere of my website?"
+What I Did:
+- Added celestial-inspired visual elements.
+- Improved consistency between pages.
+- Connected recurring themes of memory, reflection, heaven, photography, and storytelling throughout the website.
