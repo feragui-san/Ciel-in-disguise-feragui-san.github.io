@@ -1,0 +1,4355 @@
+/* =========================================================
+   CIEL IN DISGUISE
+   Created by Fer
+   ITD 110
+
+   This stylesheet is organized by:
+
+   1. TOKENS
+   2. BASE STYLES
+   3. LAYOUT UTILITIES
+   4. GLOBAL COMPONENTS
+   5. HOME PAGE
+   6. HISTORY PAGE
+   7. GALLERY PAGE
+   8. MEDIA PAGE
+   9. CONTACT PAGE
+   10. RESPONSIVE RULES
+   11. MOTION
+========================================================= */
+
+
+/* =========================================================
+   1. TOKENS
+========================================================= */
+:root {
+  /* Part 3 colors */
+  --color-primary: #D3CCC2;
+  --color-secondary: #8B847C;
+  --color-accent: #8B847C;
+  --color-bg: #111111;
+  --color-dark-section: #1C1C1C;
+  --color-text: #F5F3F0;
+  --color-muted: #AAA59F;
+
+  /* Letter Form Tokens */
+  --ink: #F5F3F0;
+  --line: rgba(211, 204, 194, .18);
+
+  /*AI assistant for colors correction
+Promt: How can I fix my shadows? */
+  /* new */
+  --color-border: rgba(255, 255, 255, .08);
+  --color-hover: rgba(255, 255, 255, .15);
+
+  /* Part 4 type */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", Arial, Helvetica, sans-serif;
+  --size-h1: clamp(1.875rem, 1.4375rem + 1.75vw, 2.75rem);
+  --size-h2: clamp(1.625rem, 1.3438rem + 1.125vw, 2.1875rem);
+  --size-h3: clamp(1.375rem, 1.1875rem + 0.75vw, 1.75rem);
+  --size-body: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);
+
+  /* Part 5 spacing */
+  --space-xs: 0.75rem;
+  --space-sm: 1.5rem;
+  --space-md: 3rem;
+  --space-lg: 5rem;
+  --space-xl: 8rem;
+  --max-width: 1140px;
+
+  /* Extra tokens: card surface, corners, shadow, and motion speed */
+  --color-surface: #1C1C1C;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  /*Use Copilot to fix shadows. Promt What is one thing I can make my website more visually appealing? 11/30/2026*/
+  --ease: 0.25s ease;
+}
+
+
+/*===RESET===
+Removes the browser default spacing so the tokens control all the spacing
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Visible keyboard focus on every link and button */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: var(--size-h1);
+}
+
+h2 {
+  font-size: var(--size-h2);
+}
+
+h3 {
+  font-size: var(--size-h3);
+}
+
+p {
+  max-width: 65ch;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: var(--space-sm);
+}
+
+section {
+  padding-block: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-md);
+  }
+
+  section {
+    padding-block: var(--space-xl);
+  }
+}
+
+/*=============LAYOUT=============*/
+
+/* Stack: same vertical space between items */
+.stack>*+* {
+  margin-block-start: var(--space-sm);
+}
+
+/* Cluster: items in a row that wrap (buttons) */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Grid: responsive cards, no media query needed */
+.grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+/*
+   Created by Fer.
+
+   Design System Tokens:
+
+   - Colors
+   - Typography
+   - Spacing
+   - Shadows
+   - Border Radius
+
+   Copilot assisted with:
+   - color palette refinement
+   - shadow improvements
+   - accessibility recommendations
+*/
+
+
+/* =========================================================
+   2. BASE STYLES
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Global website defaults.
+
+   Includes:
+
+   - browser reset
+   - typography
+   - images
+   - links
+   - containers
+   - accessibility
+
+   Copilot assisted with:
+
+   - accessibility improvements
+   - responsive spacing recommendations
+   - readability improvements
+
+   These styles apply throughout
+   the entire website unless
+   overridden later.
+*/
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+/*
+   Removes browser default spacing
+   so the design system controls
+   layout consistently.
+
+   Created by Fer.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+
+/* =========================================================
+   IMAGES
+========================================================= */
+
+/*
+   Prevents images from
+   overflowing containers.
+
+   Created by Fer.
+*/
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+/*
+   Makes keyboard focus visible.
+
+   Copilot assisted with:
+
+   - focus visibility guidelines
+   - accessibility recommendations
+
+   Helps visitors navigate
+   using a keyboard.
+*/
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+/*
+   Sets global website colors,
+   typography, and line spacing.
+
+   Created by Fer.
+*/
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   HEADINGS
+========================================================= */
+
+/*
+   Uses Playfair Display for
+   visual consistency throughout
+   the website.
+
+   Created by Fer.
+*/
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Main page heading */
+h1 {
+  font-size: var(--size-h1);
+}
+
+/* Section headings */
+h2 {
+  font-size: var(--size-h2);
+}
+
+/* Subheadings */
+h3 {
+  font-size: var(--size-h3);
+}
+
+
+/* =========================================================
+   PARAGRAPHS
+========================================================= */
+
+/*
+   Limits paragraph width for
+   improved readability on
+   larger screens.
+
+   Copilot assisted with:
+
+   - readability recommendations
+*/
+
+p {
+  max-width: 65ch;
+}
+
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+/*
+   Default hyperlink appearance.
+
+   Created by Fer.
+*/
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+/*
+   Controls website content width
+   and horizontal spacing.
+
+   Created by Fer.
+*/
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: var(--space-sm);
+}
+
+
+/* =========================================================
+   SECTION SPACING
+========================================================= */
+
+/*
+   Creates consistent spacing
+   between sections throughout
+   the website.
+
+   Created by Fer.
+*/
+
+section {
+  padding-block: var(--space-lg);
+}
+
+
+/* =========================================================
+   DESKTOP SPACING
+========================================================= */
+
+/*
+   Adds additional spacing for
+   larger screen sizes.
+
+   Copilot assisted with:
+
+   - responsive spacing
+   - layout recommendations
+*/
+
+@media (min-width: 768px) {
+
+  .container {
+    padding-inline: var(--space-md);
+  }
+
+  section {
+    padding-block: var(--space-xl);
+  }
+
+}
+
+/* =========================================================
+   3. LAYOUT UTILITIES
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Reusable layout patterns.
+
+   Includes:
+
+   - stack
+   - cluster
+   - grid
+
+   These utilities can be reused
+   on multiple pages.
+*/
+
+
+/* =========================================================
+   STACK
+========================================================= */
+
+/*
+   Creates consistent vertical spacing
+   between direct child elements.
+
+   Commonly used for:
+
+   - hero content
+   - text sections
+   - cards
+   - grouped content
+
+   Created by Fer.
+*/
+
+.stack>*+* {
+  margin-block-start: var(--space-sm);
+}
+
+
+/* =========================================================
+   CLUSTER
+========================================================= */
+
+/*
+   Creates a row of items that can
+   wrap onto multiple lines when
+   space becomes limited.
+
+   Commonly used for:
+
+   - buttons
+   - navigation items
+   - grouped links
+
+   Created by Fer.
+*/
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+/*
+   Responsive grid utility.
+
+   Automatically adjusts the number
+   of columns based on available
+   screen space.
+
+   Copilot assisted with:
+
+   - responsive layout techniques
+   - grid sizing recommendations
+
+   Commonly used for:
+
+   - card layouts
+   - image collections
+   - responsive content sections
+*/
+
+.grid {
+  display: grid;
+  gap: var(--space-md);
+
+  grid-template-columns:
+    repeat(auto-fit,
+      minmax(min(300px, 100%),
+        1fr));
+}
+
+/* =========================================================
+   4. GLOBAL COMPONENTS
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Shared components used throughout
+   the website.
+
+   Includes:
+
+   - Header
+   - Navigation
+   - Buttons
+   - Footer
+
+   Copilot assisted with:
+
+   - mobile navigation
+   - accessibility improvements
+   - hover states
+   - visual consistency
+*/
+
+
+/* =========================================================
+   SITE HEADER
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - mobile navigation
+   - accessibility improvements
+
+   Claude assisted with
+   - hamburger menu animation
+
+   Includes:
+
+   - site header
+   - logo
+   - navigation
+*/
+
+
+/* Logo on the left, navigation on the right */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-sm);
+
+  padding: var(--space-xs) var(--space-sm);
+
+  background: var(--color-dark-section);
+  color: var(--color-text);
+}
+
+/* Removes default link styling inside header */
+.site-header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+/*
+   Website logo component.
+
+   Created by Fer.
+*/
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+
+  font-family: var(--font-heading);
+  font-weight: 700;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Controls logo image size */
+.logo__icon {
+  width: 48px;
+  height: auto;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+/*
+   Main navigation menu.
+
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - accessibility
+   - spacing improvements
+*/
+
+.site-header nav ul,
+.footer__links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.site-header nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Navigation hover effect */
+.site-header nav a:not(.btn):hover {
+  color: var(--color-accent);
+}
+
+/* Indicates current page */
+.site-header nav a[aria-current="page"]:not(.btn) {
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 2px;
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+/*
+   Hamburger menu button.
+
+   Hidden on desktop and
+   displayed on smaller screens.
+
+   Claude  assisted with:
+   - menu animation
+*/
+
+.menu-toggle {
+  display: none;
+
+  position: relative;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+}
+
+/* Two bars used to create menu icon */
+.menu-toggle__bar {
+  position: absolute;
+  left: 11px;
+
+  width: 22px;
+  height: 2px;
+
+  border-radius: 2px;
+
+  background: currentColor;
+
+  transition: transform var(--ease);
+}
+
+.menu-toggle__bar:nth-child(1) {
+  top: 17px;
+}
+
+.menu-toggle__bar:nth-child(2) {
+  top: 25px;
+}
+
+/* Menu open state transforms bars into X */
+.menu-open .menu-toggle__bar:nth-child(1) {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-open .menu-toggle__bar:nth-child(2) {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - spacing
+   - hover effects
+   - visual consistency
+
+   Includes:
+
+   - .btn
+   - .btn--ghost
+   - .btn--small
+   - .btn-primary
+*/
+
+
+/* Main button style */
+.btn {
+  display: inline-block;
+
+  padding: 0.7em 1.4em;
+
+  border: 2px solid var(--color-secondary);
+  border-radius: 999px;
+
+  background: var(--color-secondary);
+
+  color: var(--color-bg);
+
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: transform var(--ease);
+}
+
+/* Hover animation */
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Transparent button variation */
+.btn--ghost {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+/* Smaller button variation */
+.btn--small {
+  padding: 0.4em 1em;
+}
+
+/* Buttons placed in header and footer */
+.site-header .btn,
+.site-footer .btn {
+  border-color: var(--color-bg);
+  color: var(--color-bg);
+}
+
+
+/* Homepage About section button
+
+   Created by Fer.
+
+   Copilot assisted with:
+   - centering
+   - spacing
+*/
+.btn-primary {
+  display: block;
+
+  width: fit-content;
+
+  margin: 1.5rem auto 0;
+
+  padding: .8rem 1.5rem;
+
+  border-radius: 999px;
+
+  background: var(--color-secondary);
+
+  color: var(--color-bg);
+
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - centered footer layout
+   - navigation styling
+   - spacing improvements
+*/
+
+.site-footer {
+  background-color: #17120d;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 4rem 2rem;
+
+  border-top: 5px solid var(--color-accent);
+}
+
+
+/* =========================================================
+   FOOTER BRANDING
+========================================================= */
+
+/* Centers website logo */
+.footer-brand {
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: 2rem;
+}
+
+/* Footer logo image */
+.footer-logo {
+  width: 80px;
+  margin: 0 auto 1rem;
+}
+
+/* Footer title */
+.footer-brand h3 {
+  color: white;
+  font-family: var(--font-heading);
+}
+
+
+/* =========================================================
+   FOOTER LINKS
+========================================================= */
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 1.5rem;
+
+  margin-bottom: 2rem;
+}
+
+/* Footer navigation links */
+.footer-links a {
+  color: white;
+  text-decoration: none;
+
+  transition: .3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+
+/* =========================================================
+   FOOTER BRAND LINK
+========================================================= */
+
+/* Allows logo to act as Back To Top link */
+.footer-brand-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  color: white;
+  text-decoration: none;
+}
+
+.footer-brand-link:hover {
+  color: var(--color-accent);
+}
+
+.footer-brand-link h3 {
+  color: inherit;
+}
+
+
+/* =========================================================
+   FOOTER INFORMATION
+========================================================= */
+
+/*
+   Footer credits section.
+
+   Includes:
+
+   - designer name
+   - course information
+   - copyright notice
+*/
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  color: rgba(255, 255, 255, .75);
+
+  font-size: .9rem;
+}
+
+/* Space between lines */
+.footer-info p {
+  margin-bottom: .5rem;
+}
+
+/* =========================================================
+   5. HOME PAGE
+========================================================= */
+
+/*
+   Created by Fer.
+
+   The Home page introduces visitors
+   to the world of Ciel in Disguise.
+
+   Themes:
+
+   - identity
+   - memory
+   - alter ego
+   - storytelling
+   - photography
+
+   Copilot assisted with:
+
+   - hero composition
+   - homepage card layouts
+   - responsive spacing
+   - split-screen section design
+*/
+
+
+/* =========================================================
+   HOME HERO
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Inspired by:
+
+   - atmospheric photography
+   - album covers
+   - halo imagery
+
+   Copilot assisted with:
+
+   - radial gradients
+   - crosshair design
+   - hero composition
+*/
+
+
+/* Hero section introduces visitors
+   to the website. */
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 80vh;
+
+  overflow: hidden;
+
+  display: grid;
+  align-items: center;
+
+  background:
+    radial-gradient(ellipse at 50% center,
+      rgba(211, 204, 194, .12) 0%,
+      rgba(211, 204, 194, .06) 35%,
+      transparent 60%),
+    linear-gradient(90deg,
+      var(--color-bg) 0%,
+      var(--color-bg) 60%,
+      var(--color-dark-section) 100%);
+}
+
+
+/* Vertical line running through hero */
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 1px;
+  height: 70%;
+
+  background: rgba(255, 255, 255, .08);
+
+  left: 50%;
+  top: 15%;
+}
+
+
+/* Horizontal line crossing hero section */
+.hero::after {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 1px;
+
+  background: rgba(255, 255, 255, .05);
+
+  left: 50%;
+  top: 50%;
+
+  transform: translateX(-50%);
+}
+
+
+/* Hero content remains above
+   decorative background effects */
+.hero__content {
+  text-align: center;
+  color: var(--color-text);
+}
+
+
+/* Eyebrow centered.
+
+   Created by Fer.
+
+   Copilot helped identify why
+   paragraphs were not centering.
+*/
+.eyebrow {
+  text-align: center;
+  margin-inline: auto;
+
+  color: var(--color-accent);
+
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+
+/* Main hero title */
+.hero-title {
+  font-size: var(--size-h1);
+  max-width: 45ch;
+  margin-inline: auto;
+}
+
+
+/* Highlighted hero words */
+.accent {
+  color: var(--color-accent);
+}
+
+
+/* Intro text below hero title */
+.lead {
+  max-width: 40ch;
+  margin-inline: auto;
+}
+
+
+/* Centers hero buttons */
+.hero .cluster {
+  justify-content: center;
+}
+
+
+/* =========================================================
+   HOME PAGE CARDS
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - card hover effects
+   - responsive grid layout
+   - overlay design
+
+   These cards introduce visitors
+   to the website's main pages.
+*/
+
+
+.cards-section {
+  background: var(--color-bg);
+}
+
+
+/* Section title above card grid */
+.cards-heading {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+
+/* Intro paragraph above cards */
+.section-intro {
+  color: var(--color-muted);
+
+  max-width: 60ch;
+
+  margin-inline: auto;
+}
+
+
+/* Main card container */
+.card {
+  position: relative;
+
+  overflow: hidden;
+
+  min-height: 450px;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+
+
+/* Card images */
+.card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform .4s ease;
+}
+
+
+/* Image zoom effect */
+.card:hover img {
+  transform: scale(1.05);
+}
+
+
+/* Homepage card grid
+
+   Desktop = 3 columns
+   Tablet = 2 columns
+   Mobile = 1 column
+*/
+.cards {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 2rem;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding-inline: var(--space-sm);
+}
+
+
+/* Card overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 2rem;
+
+  background:
+    linear-gradient(transparent,
+      rgba(0, 0, 0, .85));
+}
+
+
+/* Small category pill */
+.pill {
+  align-self: flex-start;
+
+  padding: .5rem 1rem;
+
+  margin-bottom: 1rem;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, .08);
+
+  border: 1px solid rgba(255, 255, 255, .10);
+
+  color: var(--color-text);
+}
+
+
+/* Card links */
+.overlay h3 a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+
+/* Card link hover */
+.overlay h3 a:hover {
+  color: var(--color-primary);
+}
+
+
+/* Card hover state */
+.card:hover,
+.card:focus-within {
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, .15);
+}
+
+
+/* =========================================================
+ABOUT SECTION   
+ALTER EGO SECTION
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Inspired by:
+
+   - editorial layouts
+   - magazine spreads
+
+   Modified from:
+   - Visual Studio Playground
+   - Dr. G examples
+
+   Copilot assisted with:
+
+   - split screen layout
+   - image sizing
+   - responsive stacking
+*/
+
+
+/* Dark background section */
+.about-section {
+  background: var(--color-dark-section);
+}
+
+
+/* Section heading */
+.section-title {
+  color: var(--color-text);
+}
+
+
+/* Section description */
+.section-desc {
+  padding: var(--space-sm);
+  color: var(--color-muted);
+  margin-inline: auto;
+  text-align: center;
+}
+
+
+/* Two-column layout */
+.split-home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  margin-top: 3rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+
+/* Text side */
+.split-text {
+  padding: 3rem;
+}
+
+
+/* Image side */
+.split-img {
+  width: calc(100% - 3rem);
+  height: calc(100% - 3rem);
+  margin: 1.5rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+
+/* Home page CTA button
+
+   Created by Fer.
+
+   Copilot assisted with:
+   - button alignment
+   - centering
+*/
+.btn-primary {
+  display: block;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  padding: .8rem 1.5rem;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  color: var(--color-bg);
+  text-decoration: none;
+}
+
+
+/* Centers text elements */
+.section-title,
+.section-desc,
+.section-eyebrow {
+  text-align: center;
+}
+
+/* ========================================
+   ABOUT PAGE TEXT ALIGNMENT
+======================================== */
+
+.la-timeline h2,
+.la-timeline .section-intro,
+.history-feature .split-text {
+  text-align: center;
+  max-width: 60ch;
+  margin: 0 auto 5rem;
+}
+
+.history-feature .split-text {
+  max-width: 60ch;
+  margin: 0 auto;
+
+}
+
+/*
+Add two decorative corners around the text block */
+
+.history-feature .split-text {
+  position: relative;
+  max-width: 60ch;
+  margin: 0 auto;
+  padding: 3rem;
+}
+
+.history-feature .split-text::before,
+.history-feature .split-text::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+}
+
+.history-feature .split-text::before {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid rgba(255, 255, 255, .15);
+  border-left: 1.5px solid rgba(255, 255, 255, .15);
+}
+
+.history-feature .split-text::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid rgba(255, 255, 255, .15);
+  border-right: 1.5px solid rgba(255, 255, 255, .15);
+}
+
+/* =========================================================
+   HOME PAGE RESPONSIVE RULES
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+   - tablet layouts
+   - mobile layouts
+*/
+
+
+@media (max-width: 900px) {
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .split-home {
+    grid-template-columns: 1fr;
+  }
+
+  .split-text {
+    text-align: center;
+    padding: 2rem;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =========================================================
+   6. HISTORY PAGE
+========================================================= */
+
+/* ========================================
+   ABOUT HERO
+   Created by Fer
+
+   Inspiration:
+   - Home Hero
+   - Gallery Glow
+   - Contact Curves
+   - Media Atmosphere
+======================================== */
+
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(211, 204, 194, .12) 0%,
+      rgba(211, 204, 194, .05) 35%,
+      transparent 65%),
+
+    linear-gradient(90deg,
+      var(--color-bg) 0%,
+      var(--color-bg) 60%,
+      var(--color-dark-section) 100%);
+}
+
+
+/* ========================================
+   VERTICAL LINE
+======================================== */
+
+.about-hero::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background:
+    rgba(255, 255, 255, .06);
+}
+
+
+/* ========================================
+   HORIZONTAL LINE
+======================================== */
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  background:
+    rgba(255, 255, 255, .05);
+}
+
+
+/* ========================================
+   DECORATIVE HALO
+======================================== */
+
+.about-title {
+  position: relative;
+  max-width: 24ch;
+  margin-inline: auto;
+  margin-bottom: 1.5rem;
+}
+
+.about-title::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  left: 50%;
+  top: 50%;
+  transform:
+    translate(-50%, -50%);
+  border-radius: 50%;
+  border:
+    1px solid rgba(255, 255, 255, .08);
+}
+
+
+/* ========================================
+   TITLE
+======================================== */
+
+.about-title {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: .9;
+  margin-bottom: 2rem;
+}
+
+
+/* ========================================
+   TEXT
+======================================== */
+
+.about-lead {
+  max-width: 40ch;
+  margin: 0 auto;
+  padding-inline: 1rem;
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+
+
+
+/* ========================================
+   FLOATING GLOW
+======================================== */
+
+.about-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.about-hero .container::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  left: 50%;
+  top: 50%;
+  transform:
+    translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    rgba(211, 204, 194, .05);
+  filter: blur(80px);
+}
+
+/* ========================================
+   THE BEGINNING OF EVERYTHING
+   -Space
+======================================== */
+.section-eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.history-feature .split-text h2 {
+  margin-bottom: 1.75rem;
+}
+
+.history-feature .split-text p {
+  margin-top: 0;
+  line-height: 1.9;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width:768px) {
+  .about-title::before {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* ========================================
+   TIMELINE CARDS
+   Created by Fer.
+
+   Purpose:
+   Displays important memories in
+   Ciel's story while preventing
+   the cards from becoming too wide.
+
+   Inspiration:
+   - journals
+   - memory archives
+   - poetry collections
+
+   Copilot assisted with:
+   - card sizing
+   - visual hierarchy
+   - spacing improvements
+
+   Date:
+   11/30/2026
+======================================== */
+
+.timeline-item {
+  /* Needed for decorative star */
+  position: relative;
+
+  /* Limits width so cards do not
+       stretch across the entire screen */
+  max-width: 700px;
+
+  /* Centers the card */
+  margin-left: auto;
+  margin-right: auto;
+
+  /* Space below each memory */
+  margin-bottom: 3rem;
+
+  /* Inner spacing */
+  padding: 2rem;
+
+  /* Soft glass effect */
+  background:
+    rgba(255, 255, 255, .03);
+
+  backdrop-filter: blur(10px);
+
+  border:
+    1px solid rgba(255, 255, 255, .08);
+
+  /* Artistic corners */
+  border-radius:
+    30px 8px 30px 8px;
+
+  /* Soft glow */
+  box-shadow:
+    0 0 30px rgba(211, 204, 194, .08);
+
+  /* Smooth hover */
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+
+}
+
+
+/* ========================================
+   CARD HOVER EFFECT
+   Created by Fer.
+
+   Purpose:
+   Creates a subtle floating effect
+   when the visitor hovers over a card.
+
+   Inspiration:
+   - floating memories
+   - atmospheric motion
+
+   Copilot assisted with:
+   - hover animation
+   - shadow styling
+======================================== */
+
+.timeline-item:hover {
+
+  /* Gentle lift effect */
+  transform:
+    translateY(-5px);
+
+  /* Slightly brighter glow */
+  box-shadow:
+    0 0 30px rgba(211, 204, 194, .15),
+    0 0 80px rgba(211, 204, 194, .04);
+
+}
+
+
+/* ========================================
+   DECORATIVE STAR
+   Created by Fer.
+
+   Purpose:
+   Adds a celestial detail inside
+   every timeline card.
+
+   Inspiration:
+   - stars
+   - constellations
+   - heavenly symbolism
+
+   Copilot assisted with:
+   - positioning
+   - visual hierarchy
+======================================== */
+
+.timeline-item::after {
+
+  /* Decorative celestial symbol */
+  content: "✦";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1rem;
+  /* Faded appearance so it does not
+       compete with the card content */
+  color:
+    rgba(211, 204, 194, .18);
+
+}
+
+/* ========================================
+   TIMELINE LINE
+   Places the line in the center
+   of the timeline container.
+======================================== */
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  /* starts lower */
+  top: 25rem;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background:
+    rgba(211, 204, 194, .20);
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+
+.timeline-item:hover {
+  transform: translateY(-4px);
+}
+
+/* ========================================
+   TIMELINE STAR
+   Created by Fer.
+
+   Purpose:
+   Replaces traditional timeline
+   circles with a celestial symbol
+   to match the Ciel in Disguise
+   aesthetic.
+
+   Inspiration:
+   - stars
+   - constellations
+   - heavenly imagery
+
+   Copilot assisted with:
+   - positioning
+   - glow effects
+======================================== */
+
+.timeline-item::before {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  transform: translateX(-50%);
+  color: var(--color-primary);
+  font-size: 1.2rem;
+}
+
+/* ========================================
+   YEAR
+   Created by Fer.
+
+   Purpose:
+   Displays the year associated
+   with each timeline memory.
+
+   Inspiration:
+   - poetry books
+   - journal entries
+   - album liner notes
+
+   Copilot assisted with:
+   - typography hierarchy
+   - readability improvements
+======================================== */
+
+.year {
+  display: block;
+  margin-bottom: .75rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--color-primary);
+
+}
+
+.timeline-item h3 {
+  margin-bottom: 1rem;
+}
+
+/* ========================================
+   TIMELINE GLOW
+======================================== */
+
+.la-timeline {
+  position: relative;
+  overflow: hidden;
+}
+
+.la-timeline::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  right: -150px;
+  top: 10%;
+  border-radius: 50%;
+  background:
+    rgba(211, 204, 194, .04);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/* ========================================
+   FEATURE SECTION
+======================================== */
+
+.history-feature {
+  background: var(--color-dark-section);
+  padding: 8rem 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.history-feature img {
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.split-text h2 {
+  margin-bottom: 1rem;
+}
+
+.split-text p {
+  line-height: 1.8;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+
+
+/* ========================================
+   FUN FACTS
+   Taken From Dr.G Website of cards
+======================================== */
+
+.v14-wrap {
+  padding: 8rem 0;
+  background:
+    radial-gradient(circle at 20% 30%,
+      rgba(211, 204, 194, .08),
+      transparent 40%),
+    radial-gradient(circle at 80% 70%,
+      rgba(139, 132, 124, .10),
+      transparent 40%),
+    linear-gradient(135deg,
+      var(--color-bg),
+      var(--color-dark-section));
+}
+
+.v14-wrap h2,
+.v14-wrap .eyebrow {
+  text-align: center;
+}
+
+/* ========================================
+   FUN FACTS CARDS
+   Desktop = 3 Cards in One Row
+======================================== */
+
+.v14-wrap .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+
+/* ========================================
+   GLASS CARDS
+======================================== */
+
+.glass {
+  background: rgba(255, 255, 255, .12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 20px;
+  padding: 2rem;
+  color: white;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, .25);
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+
+.glass:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, .35);
+}
+
+.glass h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.glass p {
+  color: rgba(255, 255, 255, .90);
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width:768px) {
+  .split {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .history-feature img {
+    margin-top: 2rem;
+  }
+
+  /* ========================================
+   TIMELINE
+   Centers the timeline content.
+======================================== */
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 4rem auto 0;
+  }
+}
+
+/* =========================================================
+   7. GALLERY PAGE
+========================================================= */
+
+/*
+   Created by Fer.
+
+   This page explores:
+
+   - memory
+   - photography
+   - color psychology
+   - visual storytelling
+
+   Inspired by:
+
+   - photography exhibitions
+   - memory archives
+   - scrapbook layouts
+
+   Copilot assisted with:
+
+   - halo animations
+   - gallery interactions
+   - color psychology section
+*/
+
+
+/* =========================================================
+   GALLERY HERO
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   Prompt:
+   "Teach me how to make a hero
+   background that looks like a
+   fading semi-circle."
+
+   Date:
+   11/30/2026
+*/
+
+.gallery-hero {
+  background:
+    radial-gradient(ellipse at 85% center,
+      rgba(211, 204, 194, .15) 0%,
+      rgba(211, 204, 194, .08) 40%,
+      transparent 55%),
+    linear-gradient(90deg,
+      #070707 0%,
+      #070707 60%,
+      #17120d 100%);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.gallery-hero h1 {
+  margin-bottom: 1rem;
+}
+
+.gallery-hero .lead {
+  margin-top: 1rem;
+}
+
+/* =========================================================
+   ANIMATED CHAPTER HALOS
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   Prompt:
+
+   "Teach how to make my halos
+   move and how to make my images
+   look disorganized."
+
+   Date:
+   11/30/2026
+
+   These glowing circles separate
+   photography chapters and visually
+   represent each chapter theme.
+*/
+
+
+/* Shared halo container */
+.halo-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 0;
+
+}
+
+
+/* Creates animated halo effect */
+.halo-divider::before {
+  content: "";
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  animation: chapterHalo 8s ease-in-out infinite;
+  display: block;
+}
+
+
+/* =========================================================
+   CHAPTER I - MEMORY
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Theme:
+
+   - Memory
+   - Nostalgia
+   - Reflection
+
+   Uses black-and-white photography
+   and soft halo effects.
+*/
+
+
+/* Memory halo */
+.halo-memory::before {
+  background: rgba(220, 220, 220, .08);
+  box-shadow:
+    0 0 80px rgba(255, 255, 255, .18),
+    0 0 180px rgba(220, 220, 220, .10);
+}
+
+
+/* Memory gallery container */
+.memory-gallery {
+  max-width: 1000px;
+  margin: 4rem auto 0;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Memory photographs */
+.memory-photo {
+  width: 320px;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, .10),
+    0 0 100px rgba(220, 220, 220, .08),
+    var(--shadow);
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+
+/* Hover effect */
+.memory-photo:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 60px rgba(255, 255, 255, .15),
+    0 0 140px rgba(220, 220, 220, .10),
+    var(--shadow);
+}
+
+
+/* =========================================================
+   MEMORY PHOTO POSITIONS
+========================================================= */
+
+/*
+   Creates scrapbook-style positioning
+   instead of a traditional grid.
+*/
+
+.memory-1 {
+  margin-left: 3rem;
+}
+
+.memory-2 {
+  margin-left: auto;
+  margin-right: 4rem;
+  margin-top: 3rem;
+}
+
+.memory-3 {
+  margin-left: 12rem;
+  margin-top: 5rem;
+}
+
+.memory-4 {
+  margin-left: auto;
+  margin-right: 2rem;
+  margin-top: 5rem;
+}
+
+/* =========================================================
+   CHAPTER II - RED
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Theme:
+
+   - Intensity
+   - Emotion
+   - Attention
+   - Danger
+
+   Uses red lighting and glow effects.
+*/
+
+
+/* Red halo */
+.halo-red::before {
+  background: rgba(255, 0, 0, .12);
+  box-shadow:
+    0 0 80px rgba(255, 0, 0, .25),
+    0 0 180px rgba(255, 0, 0, .12);
+}
+
+
+/* Red gallery */
+.red-gallery {
+  max-width: 1000px;
+  margin: 4rem auto 0;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Red images */
+
+.red-photo {
+  width: 320px;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 50px rgba(255, 0, 0, .15),
+    0 0 120px rgba(255, 0, 0, .08),
+    var(--shadow);
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+
+/* Hover effect */
+.red-photo:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 80px rgba(255, 0, 0, .20),
+    0 0 160px rgba(255, 0, 0, .12),
+    var(--shadow);
+}
+
+
+/* Scrapbook image positions */
+.red-1 {
+  margin-left: 2rem;
+}
+
+.red-2 {
+  margin-left: auto;
+  margin-right: 5rem;
+  margin-top: 1rem;
+}
+
+.red-3 {
+  margin-left: 14rem;
+  margin-top: 3rem;
+}
+
+.red-4 {
+  margin-left: auto;
+  margin-right: 3rem;
+  margin-top: 2rem;
+}
+
+
+/* Featured chapter image
+
+   Created by Fer.
+
+   Copilot assisted with:
+   - chapter introduction styling
+*/
+.hero-photo {
+  display: block;
+  width: 70%;
+  max-width: 800px;
+  margin: 5rem auto 5rem;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 80px rgba(255, 0, 0, .20),
+    0 0 180px rgba(255, 0, 0, .10),
+    var(--shadow);
+
+}
+
+
+/* Red background glow */
+.red-chapter {
+  background:
+    radial-gradient(circle at center,
+      rgba(255, 0, 0, .03),
+      transparent 60%),
+    var(--color-bg);
+
+}
+
+
+/* =========================================================
+   CHAPTER III
+   PHOTOGRAPHY & COLOR PSYCHOLOGY
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   Prompt:
+   "How can JavaScript update text
+   when an image is selected?"
+
+   Date:
+   11/30/2026
+*/
+
+
+/* Blue halo */
+.halo-blue::before {
+  background: rgba(90, 140, 255, .12);
+  box-shadow:
+    0 0 80px rgba(90, 140, 255, .20),
+    0 0 180px rgba(90, 140, 255, .10);
+}
+
+
+/* Section background */
+.memory-wheel {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 2rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at center,
+      rgba(90, 140, 255, .03),
+      transparent 60%);
+}
+
+
+/* Intro paragraph */
+.wheel-intro {
+  color: var(--color-muted);
+  max-width: 60ch;
+  margin: 1rem auto 4rem;
+}
+
+
+/* Interactive photo grid */
+.photo-wheel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8rem;
+  justify-items: center;
+  margin-top: 4rem;
+}
+
+
+/* ========================================
+   PHOTO CARDS
+======================================== */
+.photo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.photo-description {
+  display: none;
+  max-width: 28ch;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.photo-description.active {
+  display: block;
+}
+
+.photo-description h3 {
+  margin-bottom: .5rem;
+}
+
+.photo-description p {
+  color: var(--color-muted);
+
+}
+
+/* Clickable image button */
+.photo-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* Photo */
+.photo-btn img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  position: relative;
+  z-index: 2;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+
+/* Blue glow */
+.photo-halo {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(90, 140, 255, .12);
+  box-shadow:
+    0 0 80px rgba(90, 140, 255, .18),
+    0 0 180px rgba(90, 140, 255, .08);
+  filter: blur(40px);
+  z-index: 1;
+}
+
+
+/* Hover effect */
+.photo-btn:hover img {
+  transform: scale(1.05);
+}
+
+
+/* Active selection */
+.photo-btn.active img {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 60px rgba(90, 140, 255, .20),
+    0 0 140px rgba(90, 140, 255, .10),
+    var(--shadow);
+
+}
+
+.photo-chapter h2 {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.chapter-text {
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Keyboard accessibility
+
+   Copilot assisted with:
+   accessibility recommendations
+*/
+
+.photo-btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+
+/* Prevent image overflow */
+.memory-photo,
+.red-photo,
+.hero-photo,
+.photo-btn img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========================================
+   PHOTO CAPTIONS
+   Created by Fer.
+
+   Purpose:
+   Provides context for images
+   and improves accessibility.
+
+   Copilot assisted with:
+   - typography
+   - spacing recommendations
+
+   Date:
+   12/09/2026
+======================================== */
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 1.5rem;
+  max-width: 25ch;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: .9rem;
+  font-style: italic;
+  line-height: 1.5;
+  padding-inline: .5rem;
+
+}
+
+/* ========================================
+   GALLERY FIGURES
+   Created by Fer.
+
+   Purpose:
+   Groups photographs and captions
+   together as a single scrapbook
+   memory entry.
+
+   Date:
+   12/09/2026
+======================================== */
+
+.memory-gallery figure,
+.red-gallery figure {
+
+  width: fit-content;
+
+}
+
+/* ========================================
+   FINAL MULTICOLOR HALO
+======================================== */
+
+.halo-final::before {
+
+  background:
+    rgba(211, 204, 194, .08);
+
+  box-shadow:
+    0 0 80px rgba(255, 255, 255, .12),
+    0 0 120px rgba(255, 90, 90, .08),
+    0 0 120px rgba(90, 140, 255, .08),
+    0 0 220px rgba(211, 204, 194, .12);
+
+  animation:
+    chapterHalo 8s ease-in-out infinite;
+}
+
+.halo-final {
+  margin-top: 8rem;
+}
+
+/* =========================================================
+   8. MEDIA PAGE
+========================================================= */
+
+/*
+   Created by Fer.
+
+   This page explores:
+
+   - memory
+   - home videos
+   - visual storytelling
+   - personal reflection
+
+   Inspired by:
+
+   - memory archives
+   - family videos
+   - documentary storytelling
+
+   Copilot assisted with:
+
+   - video layouts
+   - responsive ordering
+   - spacing improvements
+   - visual hierarchy
+*/
+
+
+/* =========================================================
+   MEDIA HERO
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Inspired by the Gallery Hero.
+
+   Uses the same visual language
+   to create consistency across
+   the website.
+*/
+
+.media-hero {
+  position: relative;
+  width: 100%;
+  min-height: 55vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% center,
+      rgba(211, 204, 194, .12) 0%,
+      rgba(211, 204, 194, .06) 40%,
+      transparent 60%),
+    linear-gradient(90deg,
+      var(--color-bg) 0%,
+      var(--color-bg) 60%,
+      var(--color-dark-section) 100%);
+}
+
+
+/* =========================================================
+   VIDEO STORY SECTIONS
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Based on concepts shown in
+   Dr. G's Video 8 demonstration.
+
+   Copilot assisted with:
+
+   - desktop spacing
+   - responsive layouts
+   - alternating content structure
+
+   Purpose:
+
+   Displays a video beside text
+   while maintaining readability.
+*/
+
+
+/* Main layout */
+.video-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 3rem auto 8rem;
+  padding-inline: 2rem;
+}
+
+
+/* Allows alternating sections where
+   video appears on the opposite side */
+.video-side.reverse {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Move video to right side */
+.video-side.reverse .video-side-clip {
+  order: 2;
+}
+
+/* Move text to left side */
+.video-side.reverse .video-side-story {
+  order: 1;
+}
+
+
+/* =========================================================
+   VIDEO CONTAINER
+========================================================= */
+
+/*
+   Sticky positioning allows video
+   to remain visible while scrolling.
+
+   Copilot assisted with:
+   - positioning recommendations
+*/
+
+.video-side-clip {
+  position: sticky;
+  top: 1rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+
+}
+
+
+/* =========================================================
+   VIDEO ELEMENT
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - visual polish
+   - shadow styling
+*/
+
+.video-side-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow:
+    0 0 30px rgba(255, 255, 255, .04),
+    var(--shadow);
+}
+
+
+/* =========================================================
+   VIDEO OVERLAY
+========================================================= */
+
+/*
+   Adds a subtle dark overlay
+   over videos to improve visual
+   atmosphere and consistency.
+*/
+
+.video-side-clip::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+
+    linear-gradient(to top,
+      rgba(0, 0, 0, .45),
+      rgba(0, 0, 0, .05));
+
+  pointer-events: none;
+
+}
+
+
+/* =========================================================
+   VIDEO TEXT CONTENT
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Controls typography for
+   story sections.
+*/
+
+.video-side-title {
+
+  margin: 0 0 1rem;
+
+  font-size: 2rem;
+
+  line-height: 1.1;
+
+}
+
+
+.video-side-story p {
+
+  margin: 0 0 3rem;
+
+  font-size: 1.25rem;
+
+  line-height: 1.7;
+
+}
+
+
+/* =========================================================
+   MEMORY POEM
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - spacing
+   - typography hierarchy
+
+   Purpose:
+
+   Provides a reflective pause
+   between media sections.
+*/
+
+.memory-quote {
+
+  text-align: center;
+
+  padding: 8rem 2rem;
+
+}
+
+
+/* Featured quote */
+.memory-quote blockquote {
+
+  max-width: 20ch;
+
+  margin: 2rem auto;
+
+  font-family: var(--font-heading);
+
+  font-size:
+    clamp(1.5rem, 3vw, 2.5rem);
+
+  line-height: 1.8;
+
+  color: var(--color-text);
+
+}
+
+
+/* Quote attribution */
+.quote-note {
+
+  margin: 2rem auto 0;
+
+  text-align: center;
+
+  color: var(--color-muted);
+
+  font-style: italic;
+
+  font-size: .9rem;
+
+  letter-spacing: .02em;
+
+}
+
+
+/* Decorative line below eyebrow */
+.memory-quote .eyebrow {
+
+  position: relative;
+
+  display: inline-block;
+
+}
+
+
+.memory-quote .eyebrow::after {
+
+  content: "";
+
+  display: block;
+
+  width: 60px;
+
+  height: 1px;
+
+  background:
+    rgba(255, 255, 255, .15);
+
+  margin: 1rem auto 0;
+
+}
+
+
+/* =========================================================
+   FINAL MEMORY
+========================================================= */
+
+/*
+   Created by Fer.
+
+   This section provides the
+   emotional conclusion for
+   the Media page.
+
+   Copilot assisted with:
+
+   - typography recommendations
+   - spacing design
+
+   Date:
+   12/01/2026
+*/
+
+.final-memory {
+
+  text-align: center;
+
+  padding: 10rem 2rem;
+
+}
+
+
+/* Final quote text */
+.final-memory-text {
+
+  max-width: 28ch;
+
+  margin: 0 auto;
+
+  font-family: var(--font-heading);
+
+  font-size:
+    clamp(1.5rem, 3vw, 2.5rem);
+
+  line-height: 1.8;
+
+  color: var(--color-text);
+
+}
+
+/* =========================================================
+   9. CONTACT PAGE
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Theme:
+
+   Letters to Heaven
+
+   Inspired by:
+
+   - handwritten letters
+   - memory journals
+   - atmospheric photography
+   - personal reflection
+
+   Copilot assisted with:
+
+   - accessibility improvements
+   - visual hierarchy
+   - layout organization
+*/
+
+
+/* =========================================================
+   CONTACT HERO
+========================================================= */
+
+/*
+   Created by Fer.
+
+   This hero introduces the final
+   chapter of the website.
+
+   Uses curved lines and soft halos
+   to create a celestial atmosphere.
+
+   Copilot assisted with:
+
+   - radial gradients
+   - curved decorative lines
+   - hero composition
+*/
+
+
+/* Hero section */
+.hero-contact {
+  position: relative;
+  isolation: isolate;
+
+  /* Smaller hero so visitors see
+   page content sooner */
+  min-height: 60vh;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 30% center,
+      rgba(211, 204, 194, .12) 0%,
+      rgba(211, 204, 194, .06) 35%,
+      transparent 60%),
+    linear-gradient(90deg,
+      var(--color-bg) 10%,
+      var(--color-bg) 80%,
+      var(--color-dark-section) 100%);
+}
+
+
+/* Curved vertical arc */
+.hero-contact::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 150px;
+
+  height: 80%;
+
+  left: 60%;
+
+  top: 20%;
+
+  border-left: 1px solid rgba(255, 255, 255, .08);
+
+  border-radius:
+    100% 0 0 100% / 50% 0 0 50%;
+
+  pointer-events: none;
+}
+
+
+/* Curved horizontal arc */
+.hero-contact::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 400px;
+
+  height: 80px;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform: translateX(-100%);
+
+  border-top:
+    1px solid rgba(255, 255, 255, .05);
+
+  border-radius:
+    50% 50% 0 0 / 100% 100% 0 0;
+
+  pointer-events: none;
+}
+
+
+/* Adjusts hero title width
+   specifically for the Contact page */
+.hero-contact .hero-title {
+  max-width: 20ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+
+/* =========================================================
+   CONTACT INTRODUCTION
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Includes:
+   - Sacred Image at the begging and close to end
+   - Dear Reader
+   - Leave Something Behind
+   - introduction text
+
+   Copilot assisted with:
+
+   - typography hierarchy
+   - spacing
+   - atmosphere styling
+*/
+
+
+.contact-note {
+
+  max-width: 700px;
+
+  margin: 0 auto 4rem;
+
+  text-align: center;
+
+}
+
+
+/* Intro paragraph */
+.contact-note-text {
+
+  max-width: 55ch;
+
+  margin: 1rem auto 0;
+
+  color: var(--color-muted);
+
+}
+
+
+/* Small bridge paragraph between
+   introduction and form */
+.contact-whisper {
+
+  max-width: 40ch;
+
+  margin: 0 auto 2rem;
+
+  text-align: center;
+
+  color: var(--color-muted);
+
+  font-style: italic;
+
+}
+
+
+/* Centers form heading area */
+.contact-letter {
+  text-align: center;
+}
+
+/* Intro text above form */
+.contact-intro {
+
+  max-width: 50ch;
+
+  margin: 1rem auto 3rem;
+
+  color: var(--color-muted);
+
+}
+
+/* ========================================
+   SACRED IMAGES
+   Created by Fer.
+
+   Purpose:
+   Decorative artwork inspired by
+   religious paintings and heavenly
+   imagery.
+
+   Inspiration:
+   - devotional art
+   - vintage paintings
+   - Letters to Heaven theme
+
+   Copilot assisted with:
+   - hover effects
+   - image presentation
+   - accessibility
+======================================== */
+
+.sacred-image {
+
+  text-align: center;
+
+  /* Reduces spacing around religious
+   artwork sections */
+  .sacred-image {
+    margin: 3rem auto;
+  }
+}
+
+
+/* Image presentation */
+
+.sacred-image img {
+
+  width: 100%;
+
+  max-width: 450px;
+
+  margin-inline: auto;
+
+  display: block;
+
+  border-radius: var(--radius);
+
+  box-shadow:
+    0 0 40px rgba(211, 204, 194, .08),
+    var(--shadow);
+
+  transition:
+    transform .5s ease,
+    filter .5s ease,
+    box-shadow .5s ease;
+
+}
+
+
+/* Heavenly hover effect
+
+   On desktop:
+   mouse hover
+
+   On mobile:
+   touch activates briefly
+*/
+
+.sacred-image img:hover {
+
+  filter:
+    grayscale(100%) contrast(110%);
+
+  transform: scale(1.02);
+
+  box-shadow:
+    0 0 25px rgba(255, 255, 255, .10),
+    0 0 80px rgba(211, 204, 194, .12),
+    var(--shadow);
+
+}
+
+
+/* Caption */
+
+.sacred-image figcaption {
+
+  margin-top: 1rem;
+
+  max-width: 35ch;
+
+  margin-inline: auto;
+
+  font-style: italic;
+
+  color: var(--color-muted);
+
+  line-height: 1.7;
+
+}
+
+.sacred-image img:hover {
+
+  filter:
+    brightness(115%) contrast(105%);
+
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, .15),
+    0 0 100px rgba(211, 204, 194, .15),
+
+    var(--shadow);
+
+}
+
+/* ========================================
+   FINAL IMAGE SPACING
+   Created by Fer.
+
+   Reduces excessive space between
+   the final image and ending quote.
+======================================== */
+
+.sacred-image--end {
+
+  margin-top: 4rem;
+  margin-bottom: 3rem;
+
+}
+
+/* ========================================
+   READER STAR
+   Created by Fer.
+
+   Purpose:
+   Creates a small celestial divider
+   between the section eyebrow and
+   heading.
+
+   Inspiration:
+   - stars
+   - heavenly imagery
+   - constellations
+
+   Copilot assisted with:
+   - positioning
+   - glow effects
+
+   Date:
+   12/07/2026
+======================================== */
+
+.reader-star {
+
+  margin: 1rem auto;
+
+  text-align: center;
+
+  font-size: 1.25rem;
+
+  color: var(--color-primary);
+
+  opacity: .75;
+
+  animation:
+    readerGlow 4s ease-in-out infinite;
+
+}
+
+/* =========================================================
+   LETTER FORM
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Based on:
+
+   Dr. G's contact page example.
+
+   Modified to match the
+   Ciel in Disguise aesthetic.
+
+   Copilot assisted with:
+
+   - palette adaptation
+   - glow effects
+   - accessibility improvements
+   - visual refinements
+*/
+
+
+.letter {
+  position: relative;
+  max-width: 750px;
+  margin: 5rem auto;
+  padding: 4rem;
+  background:
+    linear-gradient(rgba(211, 204, 194, .08),
+      rgba(211, 204, 194, .05));
+  border:
+    1px solid rgba(211, 204, 194, .15);
+  border-radius: 8px;
+  box-shadow:
+    0 0 50px rgba(211, 204, 194, .05),
+    0 20px 60px rgba(0, 0, 0, .35);
+}
+
+/*ngelic worn-paper texture effect*/
+.letter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at top left,
+      rgba(255, 255, 255, .05),
+      transparent 40%),
+    radial-gradient(circle at bottom right,
+      rgba(0, 0, 0, .08),
+      transparent 40%);
+  pointer-events: none;
+}
+
+/* Small spacing between paragraphs */
+.letter p {
+  margin: 0 0 12px;
+}
+
+
+/* =========================================================
+   FORM FIELDS
+========================================================= */
+
+/*
+   Input, select, and textarea
+   styling for the letter interface.
+*/
+
+.letter input,
+.letter select,
+.letter textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0 6px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--color-text);
+  background-color: transparent;
+  border: 0;
+  border-bottom:
+    1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    border-color .2s ease;
+}
+
+.letter input:focus,
+.letter select:focus,
+.letter textarea:focus {
+  color: var(--color-text);
+}
+
+/* Hover state */
+.letter input:hover,
+.letter select:hover,
+.letter textarea:hover {
+
+  border-bottom-color: var(--ink);
+
+}
+
+
+/* Name and email field width */
+.letter input {
+  width: 11em;
+}
+
+
+/* Dark mode dropdown support */
+.letter select option {
+  background-color: #161616;
+  color: var(--ink);
+}
+
+
+/* Message box */
+.letter textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  line-height: 40px;
+  border-bottom: 0;
+  resize: vertical;
+  background-image:
+    repeating-linear-gradient(transparent 0 39px,
+      var(--line) 39px 40px);
+  background-attachment: local;
+}
+
+
+/* Placeholder text */
+.letter ::placeholder {
+  color: var(--ink);
+  opacity: .45;
+}
+
+
+.letter {
+  position: relative;
+  overflow: hidden;
+}
+
+.letter {
+  position: relative;
+}
+
+.letter::selection {
+  background: rgba(211, 204, 194, .2);
+}
+
+.contact-letter {
+  position: relative;
+}
+
+.contact-letter::before {
+  content: "";
+
+  position: absolute;
+
+  width: 550px;
+  height: 550px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    rgba(211, 204, 194, .04);
+
+  filter: blur(120px);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+/*
+   Button designed to match
+   the atmospheric aesthetic.
+*/
+
+.letter button {
+  display: block;
+  margin: 2rem auto 0;
+  padding: .9rem 2rem;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  color: var(--color-bg);
+}
+
+
+/* Hover effect */
+.letter button:hover {
+  color: #161616;
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+/*
+   Copilot assisted with:
+
+   - focus visibility
+   - form accessibility
+*/
+
+.letter input:focus-visible,
+.letter select:focus-visible,
+.letter textarea:focus-visible,
+.letter button:focus-visible {
+
+  outline: 1px solid var(--ink);
+
+  outline-offset: 4px;
+
+}
+
+
+/* =========================================================
+   LETTER HALO
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Adds a subtle atmospheric
+   glow behind the form.
+*/
+
+.letter::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 200px;
+
+  height: 200px;
+
+  top: -80px;
+
+  right: -80px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(211, 204, 194, .04);
+
+  filter: blur(80px);
+
+  pointer-events: none;
+
+}
+
+
+/* =========================================================
+   CONTACT ENDING
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Final goodbye message from
+   Ciel to the visitor.
+
+   Copilot assisted with:
+
+   - hierarchy
+   - typography
+   - spacing
+*/
+
+
+/* ========================================
+   CONTACT ENDING
+   Created by Fer.
+
+   Purpose:
+   Final reflection of the page.
+
+   Reduced spacing to keep sections
+   visually connected.
+======================================== */
+
+
+.contact-ending {
+  max-width: 700px;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+
+/* Final quote */
+.contact-ending blockquote {
+  max-width: 22ch;
+  margin: 1rem auto;
+  font-family:
+    var(--font-heading);
+
+  font-size:
+    clamp(1.4rem, 3vw, 2rem);
+
+  line-height: 1.8;
+
+  color: var(--color-text);
+
+}
+
+.contact-note,
+.contact-note-text,
+.contact-whisper,
+.contact-intro,
+.contact-ending,
+.contact-ending blockquote,
+.contact-heading h2,
+.contact-intro {
+
+  text-align: center;
+  margin-inline: auto;
+
+}
+
+.contact-heading {
+  text-align: center;
+  margin: 0 auto 1.5rem;
+  max-width: 25ch;
+}
+
+/* =========================================================
+   10. RESPONSIVE RULES
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Controls layout adjustments for:
+
+   - tablets
+   - phones
+   - smaller screens
+
+   Copilot assisted with:
+
+   - tablet optimization
+   - mobile layouts
+   - image scaling
+   - responsive spacing
+
+   Purpose:
+
+   Keeps the website readable and
+   visually appealing across devices.
+*/
+
+
+/* =========================================================
+   TABLET LAYOUT
+   768px and Below
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - image scaling
+   - scrapbook layout adjustments
+   - halo sizing
+
+   Date:
+   12/01/2026
+*/
+
+@media (max-width: 768px) {
+
+  /* =====================================
+     HOME PAGE
+  ===================================== */
+
+  .split-home {
+    grid-template-columns: 1fr;
+  }
+
+  .split-text {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* =====================================
+     ABOUT PAGE
+  ===================================== */
+  /* ========================================
+   TABLET
+======================================== */
+
+  @media (max-width:900px) {
+
+    .v14-wrap .cards {
+
+      grid-template-columns: repeat(3, 1fr);
+
+    }
+
+  }
+
+
+  /* ========================================
+   MOBILE
+======================================== */
+
+  @media (max-width:600px) {
+    .v14-wrap .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* =====================================
+     GALLERY PAGE
+  ===================================== */
+
+  .hero-photo {
+    width: 90%;
+  }
+
+  .memory-photo,
+  .red-photo {
+    width: 280px;
+  }
+
+  .memory-1,
+  .memory-2,
+  .memory-3,
+  .memory-4,
+
+  .red-1,
+  .red-2,
+  .red-3,
+  .red-4 {
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2rem;
+
+  }
+
+  .photo-wheel {
+    gap: 4rem;
+  }
+
+  .halo-divider::before {
+    width: 120px;
+    height: 120px;
+  }
+
+
+  /* =====================================
+     MEDIA PAGE
+  ===================================== */
+
+  .video-side {
+
+    grid-template-columns: 1fr;
+
+    gap: 2rem;
+
+    padding-inline: 1.5rem;
+
+  }
+
+  .video-side.reverse {
+
+    grid-template-columns: 1fr;
+
+    gap: 2rem;
+
+    padding-inline: 1.5rem;
+
+  }
+
+  .video-side.reverse .video-side-clip {
+    order: 1;
+  }
+
+  .video-side.reverse .video-side-story {
+    order: 2;
+  }
+
+  .video-side-clip {
+    position: static;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL TABLET LAYOUT
+   700px and Below
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - video layout stacking
+   - responsive adjustments
+*/
+
+@media (max-width: 700px) {
+
+  .video-side {
+    grid-template-columns: 1fr;
+  }
+
+  .video-side-clip {
+    position: static;
+  }
+
+}
+
+
+/* =========================================================
+   PHONE LAYOUT
+   600px and Below
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - phone optimization
+   - image sizing
+   - gallery adjustments
+
+   Date:
+   12/01/2026
+*/
+
+@media (max-width: 600px) {
+
+  /* =====================================
+     HOME PAGE
+  ===================================== */
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* =====================================
+     GALLERY PAGE
+  ===================================== */
+
+  .gallery-hero {
+    min-height: 55vh;
+    padding: 2rem 1rem;
+
+  }
+
+  .memory-gallery,
+  .red-gallery {
+    align-items: center;
+  }
+
+  .memory-photo,
+  .red-photo {
+    width: 100%;
+    max-width: 280px;
+
+  }
+
+  .hero-photo {
+    width: 100%;
+  }
+
+
+
+
+  .photo-wheel {
+
+    grid-template-columns: 1fr;
+
+    gap: 5rem;
+
+  }
+
+  .photo-btn img {
+    max-width: 250px;
+  }
+
+  .photo-halo {
+
+    width: 250px;
+
+    height: 250px;
+
+  }
+
+  .photo-info {
+    padding-inline: 1rem;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE NAVIGATION
+   767px and Below
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - mobile navigation
+   - menu accessibility
+   - responsive header behavior
+
+   Works with:
+
+   js/script.js
+
+   The JavaScript adds:
+
+   .menu-open
+
+   to the body when the menu
+   is opened.
+*/
+
+@media (max-width: 767px) {
+
+  /* Show menu button */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Hide navigation by default */
+  .site-header nav {
+
+    display: none;
+
+    position: absolute;
+
+    top: 100%;
+
+    left: 0;
+    right: 0;
+
+    padding: var(--space-sm);
+
+    background: var(--color-primary);
+
+  }
+
+  /* Show menu when JS adds menu-open */
+  .menu-open .site-header nav {
+    display: block;
+  }
+
+  /* Stack links vertically */
+  .site-header nav ul {
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: var(--space-xs);
+
+  }
+
+  .site-header nav a {
+
+    display: block;
+
+    padding-block: var(--space-xs);
+
+  }
+
+  .site-header nav .btn {
+    text-align: center;
+  }
+
+}
+
+
+/* =========================================================
+   DESKTOP SPACING
+   768px and Above
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Provides additional spacing
+   on larger screens.
+
+   Copilot assisted with:
+
+   - responsive spacing
+   - readability improvements
+*/
+
+@media (min-width: 768px) {
+
+  .container {
+    padding-inline: var(--space-md);
+  }
+
+  section {
+    padding-block: var(--space-xl);
+  }
+
+}
+
+/* =========================================================
+   11. MOTION
+========================================================= */
+
+/*
+   Created by Fer.
+
+   This section controls:
+
+   - animations
+   - motion effects
+   - halo movement
+   - accessibility preferences
+
+   Copilot assisted with:
+
+   - halo animations
+   - glow timing
+   - accessibility support
+
+   Purpose:
+
+   Adds movement while respecting
+   visitors who prefer reduced motion.
+*/
+
+
+/* =========================================================
+   CHAPTER HALO ANIMATION
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Used by:
+
+   - .halo-memory
+   - .halo-red
+   - .halo-blue
+
+   Copilot assisted with:
+
+   Prompt:
+   "Teach how to make my halos move."
+
+   Date:
+   12/01/2026
+
+   Purpose:
+
+   Creates a slow breathing effect
+   that makes each halo gently pulse.
+*/
+
+
+@keyframes chapterHalo {
+
+  0% {
+
+    transform: scale(1);
+
+    opacity: .4;
+
+  }
+
+  50% {
+
+    transform: scale(1.4);
+
+    opacity: 1;
+
+  }
+
+  100% {
+
+    transform: scale(1);
+
+    opacity: .4;
+
+  }
+
+}
+
+
+/* =========================================================
+   FINAL MULTICOLOR HALO ANIMATION
+========================================================= */
+
+/*
+   Created by Fer.
+
+   This animation is exclusively
+   used by:
+
+   - .halo-final
+
+   Copilot assisted with:
+
+   - scale animation
+   - hue rotation effects
+   - atmosphere design
+
+   Purpose:
+
+   Represents all photography
+   themes merging together at
+   the conclusion of the Gallery.
+*/
+
+
+@keyframes blackHole {
+
+  0% {
+
+    transform: scale(1);
+
+    filter: hue-rotate(0deg);
+
+    opacity: .4;
+
+  }
+
+  50% {
+
+    transform: scale(1.5);
+
+    filter: hue-rotate(180deg);
+
+    opacity: 1;
+
+  }
+
+  100% {
+
+    transform: scale(1);
+
+    filter: hue-rotate(360deg);
+
+    opacity: .4;
+
+  }
+
+}
+
+
+/* =========================================================
+   TRANSITION SYSTEM
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Uses the global token:
+
+   --ease
+
+   Applied throughout the site for:
+
+   - buttons
+   - cards
+   - gallery interactions
+   - hover effects
+
+   Copilot assisted with:
+
+   - transition recommendations
+   - hover feedback improvements
+*/
+
+
+/* Example locations using
+   transition effects:
+
+   .btn
+   .card
+   .glass
+   .photo-btn img
+   .letter button
+
+   No additional CSS is required here.
+*/
+
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+/*
+   Created by Fer.
+
+   Copilot assisted with:
+
+   - accessibility recommendations
+   - WCAG-friendly motion handling
+
+   Purpose:
+
+   Respects visitors who disable
+   animation in their operating
+   system settings.
+
+   When enabled, transitions and
+   animations are removed to reduce
+   motion-related discomfort.
+*/
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation: none !important;
+
+    transition: none !important;
+
+    scroll-behavior: auto !important;
+
+  }
+
+}
+
+/* ========================================
+   READER STAR ANIMATION
+   Created by Fer.
+
+   Purpose:
+   Creates a gentle fading glow
+   effect that resembles a distant
+   star.
+======================================== */
+
+@keyframes readerGlow {
+
+  0% {
+
+    opacity: .3;
+    transform: scale(1);
+
+  }
+
+  50% {
+
+    opacity: 1;
+    transform: scale(1.15);
+
+  }
+
+  100% {
+
+    opacity: .3;
+    transform: scale(1);
+
+  }
+
+}
