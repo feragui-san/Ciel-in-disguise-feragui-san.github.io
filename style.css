@@ -3216,40 +3216,27 @@ figcaption {
 ======================================== */
 
 .sacred-image {
-
   text-align: center;
-
-  /* Reduces spacing around religious
-   artwork sections */
-  .sacred-image {
-    margin: 3rem auto;
-  }
+  margin: 4rem auto;
+  padding-inline: 1rem;
 }
 
 
 /* Image presentation */
 
 .sacred-image img {
-
-  width: 100%;
-
+  width: 90%;
   max-width: 450px;
-
   margin-inline: auto;
-
   display: block;
-
   border-radius: var(--radius);
-
   box-shadow:
     0 0 40px rgba(211, 204, 194, .08),
     var(--shadow);
-
   transition:
     transform .5s ease,
     filter .5s ease,
     box-shadow .5s ease;
-
 }
 
 
