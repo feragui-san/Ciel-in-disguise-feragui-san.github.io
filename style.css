@@ -1169,19 +1169,12 @@ section {
 /* Main card container */
 .card {
   position: relative;
-
   overflow: hidden;
-
   min-height: 450px;
-
   background: var(--color-surface);
-
   border: 1px solid var(--color-border);
-
   border-radius: var(--radius);
-
   box-shadow: var(--shadow);
-
   transition:
     transform var(--ease),
     box-shadow var(--ease);
@@ -1192,9 +1185,7 @@ section {
 .card img {
   width: 100%;
   height: 100%;
-
   object-fit: cover;
-
   transition: transform .4s ease;
 }
 
@@ -1208,20 +1199,16 @@ section {
 /* Homepage card grid
 
    Desktop = 3 columns
-   Tablet = 2 columns
+   Tablet = 3 columns
    Mobile = 1 column
 */
 .cards {
   display: grid;
 
   grid-template-columns: repeat(3, 1fr);
-
   gap: 2rem;
-
   max-width: 1200px;
-
   margin: 0 auto;
-
   padding-inline: var(--space-sm);
 }
 
@@ -1230,13 +1217,10 @@ section {
 .overlay {
   position: absolute;
   inset: 0;
-
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-
   padding: 2rem;
-
   background:
     linear-gradient(transparent,
       rgba(0, 0, 0, .85));
@@ -1246,17 +1230,11 @@ section {
 /* Small category pill */
 .pill {
   align-self: flex-start;
-
   padding: .5rem 1rem;
-
   margin-bottom: 1rem;
-
   border-radius: 999px;
-
   background: rgba(255, 255, 255, .08);
-
   border: 1px solid rgba(255, 255, 255, .10);
-
   color: var(--color-text);
 }
 
@@ -1277,9 +1255,7 @@ section {
 /* Card hover state */
 .card:hover,
 .card:focus-within {
-
   transform: translateY(-4px);
-
   box-shadow:
     0 8px 20px rgba(0, 0, 0, .15);
 }
@@ -1450,20 +1426,17 @@ Add two decorative corners around the text block */
 
 
 @media (max-width: 900px) {
-
   .cards {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
 }
 
 
 @media (max-width: 768px) {
-
   .split-home {
     grid-template-columns: 1fr;
   }
-
   .split-text {
     text-align: center;
     padding: 2rem;
@@ -1473,7 +1446,6 @@ Add two decorative corners around the text block */
 
 
 @media (max-width: 600px) {
-
   .cards {
     grid-template-columns: 1fr;
   }
