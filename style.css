@@ -1437,6 +1437,7 @@ Add two decorative corners around the text block */
   .split-home {
     grid-template-columns: 1fr;
   }
+
   .split-text {
     text-align: center;
     padding: 2rem;
@@ -2215,13 +2216,13 @@ Add two decorative corners around the text block */
 }
 
 .memory-3 {
-  margin-left: 12rem;
+  margin-left: 8rem;
   margin-top: 5rem;
 }
 
 .memory-4 {
   margin-left: auto;
-  margin-right: 2rem;
+  margin-right: 4rem;
   margin-top: 5rem;
 }
 
@@ -2300,7 +2301,7 @@ Add two decorative corners around the text block */
 }
 
 .red-3 {
-  margin-left: 14rem;
+  margin-left: 8rem;
   margin-top: 3rem;
 }
 
@@ -2544,15 +2545,13 @@ figure {
 }
 
 figcaption {
-  margin-top: 1.5rem;
-  max-width: 25ch;
+  margin-top: 1rem;
   text-align: center;
   color: var(--color-muted);
   font-size: .9rem;
   font-style: italic;
   line-height: 1.5;
   padding-inline: .5rem;
-
 }
 
 /* ========================================
@@ -2568,20 +2567,32 @@ figcaption {
    12/09/2026
 ======================================== */
 
+/* ========================================
+   GALLERY FIGURES
+======================================== */
+
 .memory-gallery figure,
-.red-gallery figure {
-  width: fit-content;
+.red-gallery figure,
+.hero-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
 .memory-gallery figcaption,
 .red-gallery figcaption {
-  max-width: 320px;
-  margin-top: 1rem;
-  margin-inline: auto;
+  width: 320px;
+  max-width: 100%;
+  margin: 1rem auto 0;
   text-align: center;
-  max-width: 28ch;
+}
 
+.hero-figure figcaption {
+  width: 70%;
+  max-width: 800px;
+  margin: 1rem auto 0;
+  text-align: center;
 }
 
 /* ========================================
@@ -3762,6 +3773,12 @@ figcaption {
 
   .hero-photo {
     width: 90%;
+  }
+
+  .hero-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .memory-photo,
