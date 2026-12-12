@@ -2595,6 +2595,15 @@ figcaption {
   text-align: center;
 }
 
+/*Note under Storytelling*/
+.birthday-note {
+    margin-top: 1rem;
+    font-size: .85rem;
+    color: var(--color-muted);
+    font-style: italic;
+    text-align: center;
+}
+
 /* ========================================
    FINAL MULTICOLOR HALO
 ======================================== */
