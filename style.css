@@ -2595,6 +2595,16 @@ figcaption {
   text-align: center;
 }
 
+/*Tap note*/
+.tap-note {
+    margin-top: 0.75rem;
+    font-size: .8rem;
+    color: var(--color-muted);
+    font-style: italic;
+    text-align: center;
+    opacity: .8;
+}
+
 /*Note under Storytelling*/
 .birthday-note {
     margin-top: 1rem;
