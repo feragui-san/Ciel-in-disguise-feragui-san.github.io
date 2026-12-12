@@ -81,11 +81,11 @@ if (birthdayPhoto) {
     let showingTwenty = false;
     birthdayPhoto.addEventListener("click", () => {
         if (!showingTwenty) {
-            birthdayPhoto.src = "images2/cake_20_by_fer.JPG";
+            birthdayPhoto.src = "cake_20_by_fer.JPG";
             birthdayPhoto.alt = "Twentieth birthday cake";
             showingTwenty = true;
         } else {
-            birthdayPhoto.src = "images2/cake19_by_fer.JPG";
+            birthdayPhoto.src = "cake19_by_fer.JPG";
             birthdayPhoto.alt = "Nineteenth birthday cake";
             showingTwenty = false;
         }
