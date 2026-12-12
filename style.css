@@ -4220,31 +4220,21 @@ figcaption {
 @keyframes chapterHalo {
 
   0% {
-
     transform: scale(1);
-
-    opacity: .4;
-
+    opacity: .5;
   }
 
   50% {
-
-    transform: scale(1.4);
-
-    opacity: 1;
-
+    transform: scale(1.25);
+    opacity: .9;
   }
 
   100% {
-
     transform: scale(1);
-
-    opacity: .4;
-
+    opacity: .5;
   }
 
 }
-
 
 /* =========================================================
    FINAL MULTICOLOR HALO ANIMATION
