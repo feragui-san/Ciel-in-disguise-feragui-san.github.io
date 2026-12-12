@@ -2181,7 +2181,7 @@ Add two decorative corners around the text block */
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  animation: chapterHalo 8s ease-in-out infinite;
+  animation: chapterHalo 5s ease-in-out infinite;
   display: block;
 }
 
