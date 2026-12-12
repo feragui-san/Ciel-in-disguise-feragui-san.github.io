@@ -2262,24 +2262,29 @@ Add two decorative corners around the text block */
 */
 
 .memory-1 {
+  margin-right: auto;
   margin-left: 3rem;
 }
 
 .memory-2 {
-  margin-left: auto;
   margin-right: 4rem;
-  margin-top: 3rem;
+  margin-left: auto;
 }
 
 .memory-3 {
+  margin-right: auto;
   margin-left: 8rem;
-  margin-top: 5rem;
 }
 
 .memory-4 {
+ margin-right: 3rem;
   margin-left: auto;
-  margin-right: 4rem;
-  margin-top: 5rem;
+}
+
+
+.red-4 {
+  margin-left: 3rem;
+  margin-right: auto;
 }
 
 /* =========================================================
