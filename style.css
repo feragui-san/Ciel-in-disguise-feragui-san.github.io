@@ -2065,20 +2065,69 @@ Add two decorative corners around the text block */
 */
 
 .gallery-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.gallery-hero {
   background:
     radial-gradient(ellipse at 85% center,
-      rgba(211, 204, 194, .15) 0%,
-      rgba(211, 204, 194, .08) 40%,
-      transparent 55%),
+      rgba(211, 204, 194, .20) 0%,
+      rgba(211, 204, 194, .10) 35%,
+      transparent 60%),
     linear-gradient(90deg,
       #070707 0%,
       #070707 60%,
       #17120d 100%);
+
   min-height: 70vh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+ 
+/*Adds circle to the hero*/
+.gallery-hero::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.06);
+}
+
+/*Adds a line that divide the circle */
+.gallery-hero::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 420px;
+  right: calc(10% + 190px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,.05);
+}
+
+/*Adds a second circle to the right of the big circle*/
+.gallery-hero .container::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -250px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.03);
 }
 
 .gallery-hero h1 {
@@ -2088,6 +2137,7 @@ Add two decorative corners around the text block */
 .gallery-hero .lead {
   margin-top: 1rem;
 }
+
 
 /* =========================================================
    ANIMATED CHAPTER HALOS
@@ -2136,7 +2186,7 @@ Add two decorative corners around the text block */
 
 /*First Halo*/
 .first-halo {
-    margin-top: 6rem;
+  margin-top: 6rem;
 }
 
 /* =========================================================
@@ -2779,6 +2829,7 @@ figcaption {
   border-right: 1px solid rgba(255, 255, 255, .15);
 }
 
+
 /* =========================================================
    VIDEO STORY SECTIONS
 ========================================================= */
@@ -2888,20 +2939,15 @@ figcaption {
 */
 
 .video-side-clip::after {
-
   content: "";
-
   position: absolute;
-
   inset: 0;
-
   background:
-
     linear-gradient(to top,
       rgba(0, 0, 0, .45),
       rgba(0, 0, 0, .05));
-
   pointer-events: none;
+  display: none;
 
 }
 
@@ -2930,33 +2976,16 @@ figcaption {
   line-height: 1.7;
 }
 
-/*magic portal cream color vibes, same like gallery*/
 .video-side-clip video {
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 16px;
-
-  box-shadow:
-    0 0 60px rgba(245, 243, 240, .18),
-    0 0 140px rgba(245, 243, 240, .10),
-    var(--shadow);
+  box-shadow: var(--shadow);
 }
 
-.video-side-clip::before {
-  content: "";
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  right: -20px;
-  bottom: -20px;
-  border-radius: calc(var(--radius) + 20px);
-  background: rgba(245, 243, 240, .12);
-  filter: blur(35px);
-  z-index: -1;
-  pointer-events: none;
-}
+
 
 /* =========================================================
    MEMORY POEM
@@ -3993,25 +4022,6 @@ figcaption {
   /* =====================================
      GALLERY PAGE
   ===================================== */
-
-  .gallery-hero {
-    min-height: 55vh;
-    padding: 2rem 1rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  /*horizontal line a little larger*/
-  .gallery-hero::after {
-    content: "";
-    position: absolute;
-    width: 450px;
-    height: 1px;
-    left: 50%;
-    top: 50%;
-    transform: translateX(-50%);
-    background: rgba(255, 255, 255, .05);
-  }
 
   .memory-gallery,
   .red-gallery {
