@@ -2118,8 +2118,9 @@ Add two decorative corners around the text block */
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 3rem 0;
 
+  padding-top: 8rem;
+  padding-bottom: 3rem;
 }
 
 
@@ -2133,6 +2134,10 @@ Add two decorative corners around the text block */
   display: block;
 }
 
+/*First Halo*/
+.first-halo {
+    margin-top: 6rem;
+}
 
 /* =========================================================
    CHAPTER I - MEMORY
@@ -2597,21 +2602,21 @@ figcaption {
 
 /*Tap note*/
 .tap-note {
-    margin-top: 0.75rem;
-    font-size: .8rem;
-    color: var(--color-muted);
-    font-style: italic;
-    text-align: center;
-    opacity: .8;
+  margin-top: 0.75rem;
+  font-size: .8rem;
+  color: var(--color-muted);
+  font-style: italic;
+  text-align: center;
+  opacity: .8;
 }
 
 /*Note under Storytelling*/
 .birthday-note {
-    margin-top: 1rem;
-    font-size: .85rem;
-    color: var(--color-muted);
-    font-style: italic;
-    text-align: center;
+  margin-top: 1rem;
+  font-size: .85rem;
+  color: var(--color-muted);
+  font-style: italic;
+  text-align: center;
 }
 
 /* ========================================
@@ -2699,6 +2704,80 @@ figcaption {
       var(--color-dark-section) 100%);
 }
 
+/*Center everything*/
+.media-hero .container {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
+/*Give the text room to breathe*/
+.media-hero h1 {
+  margin-bottom: 1.5rem;
+}
+
+.media-hero .lead {
+  margin-top: 0;
+  max-width: 40ch;
+  margin-inline: auto;
+  line-height: 1.8;
+}
+
+/*Add a Media Halo*/
+.media-hero::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+
+/*Add a soft glow*/
+.media-hero::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(211, 204, 194, .04);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/*film-frame feeling*/
+.media-hero .container {
+  position: relative;
+}
+
+.media-hero .container::before,
+.media-hero .container::after {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 80px;
+}
+
+.media-hero .container::before {
+  top: -20px;
+  left: 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  border-left: 1px solid rgba(255, 255, 255, .15);
+}
+
+.media-hero .container::after {
+  bottom: -20px;
+  right: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .15);
+  border-right: 1px solid rgba(255, 255, 255, .15);
+}
 
 /* =========================================================
    VIDEO STORY SECTIONS
@@ -2839,26 +2918,45 @@ figcaption {
 */
 
 .video-side-title {
-
   margin: 0 0 1rem;
-
   font-size: 2rem;
-
   line-height: 1.1;
-
 }
 
 
 .video-side-story p {
-
   margin: 0 0 3rem;
-
   font-size: 1.25rem;
-
   line-height: 1.7;
-
 }
 
+/*magic portal cream color vibes, same like gallery*/
+.video-side-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+
+  box-shadow:
+    0 0 60px rgba(245, 243, 240, .18),
+    0 0 140px rgba(245, 243, 240, .10),
+    var(--shadow);
+}
+
+.video-side-clip::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  border-radius: calc(var(--radius) + 20px);
+  background: rgba(245, 243, 240, .12);
+  filter: blur(35px);
+  z-index: -1;
+  pointer-events: none;
+}
 
 /* =========================================================
    MEMORY POEM
@@ -2879,76 +2977,49 @@ figcaption {
 */
 
 .memory-quote {
-
   text-align: center;
-
   padding: 8rem 2rem;
-
 }
 
 
 /* Featured quote */
 .memory-quote blockquote {
-
   max-width: 20ch;
-
   margin: 2rem auto;
-
   font-family: var(--font-heading);
-
   font-size:
     clamp(1.5rem, 3vw, 2.5rem);
-
   line-height: 1.8;
-
   color: var(--color-text);
-
 }
 
 
 /* Quote attribution */
 .quote-note {
-
   margin: 2rem auto 0;
-
   text-align: center;
-
   color: var(--color-muted);
-
   font-style: italic;
-
   font-size: .9rem;
-
   letter-spacing: .02em;
-
 }
 
 
 /* Decorative line below eyebrow */
 .memory-quote .eyebrow {
-
   position: relative;
-
   display: inline-block;
-
 }
 
 
 .memory-quote .eyebrow::after {
-
   content: "";
-
   display: block;
-
   width: 60px;
-
   height: 1px;
-
   background:
     rgba(255, 255, 255, .15);
-
   margin: 1rem auto 0;
-
 }
 
 
@@ -3836,23 +3907,16 @@ figcaption {
   ===================================== */
 
   .video-side {
-
     grid-template-columns: 1fr;
-
     gap: 2rem;
-
     padding-inline: 1.5rem;
 
   }
 
   .video-side.reverse {
-
     grid-template-columns: 1fr;
-
     gap: 2rem;
-
     padding-inline: 1.5rem;
-
   }
 
   .video-side.reverse .video-side-clip {
@@ -3933,7 +3997,20 @@ figcaption {
   .gallery-hero {
     min-height: 55vh;
     padding: 2rem 1rem;
+    position: relative;
+    overflow: hidden;
+  }
 
+  /*horizontal line a little larger*/
+  .gallery-hero::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 1px;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, .05);
   }
 
   .memory-gallery,
