@@ -2656,7 +2656,7 @@ figcaption {
 
 /*Tap note*/
 .tap-note {
-  margin-top: 0.75rem;
+  margin-top: 2rem;
   font-size: .8rem;
   color: var(--color-muted);
   font-style: italic;
@@ -2666,7 +2666,7 @@ figcaption {
 
 /*Note under Storytelling*/
 .birthday-note {
-  margin-top: 1rem;
+  margin-top: 2rem;
   font-size: .85rem;
   color: var(--color-muted);
   font-style: italic;
