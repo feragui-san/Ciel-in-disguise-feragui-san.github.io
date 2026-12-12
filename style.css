@@ -36,6 +36,10 @@
   --ink: #F5F3F0;
   --line: rgba(211, 204, 194, .18);
 
+  /*Footer*/
+--color-footer: #1b1a18;
+--color-footer-border: rgba(211, 204, 194, .15);
+
   /*AI assistant for colors correction
 Promt: How can I fix my shadows? */
   /* new */
@@ -848,15 +852,11 @@ section {
 */
 
 .site-footer {
-  background-color: #17120d;
-
+  background-color: var(--color-footer);
   color: white;
-
   text-align: center;
-
   padding: 4rem 2rem;
-
-  border-top: 5px solid var(--color-accent);
+  border-top: 5px solid var(--color-footer-border);
 }
 
 
