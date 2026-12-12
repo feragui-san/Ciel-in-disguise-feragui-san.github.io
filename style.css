@@ -43,10 +43,10 @@
   /*Phone colors*/
   --color-phone: #1b1a18;
   --color-phone-2: #111111;
-    /*AI assistant for colors correction
+  /*AI assistant for colors correction
 Promt: How can I fix my shadows? */
-    /* new */
-    --color-border: rgba(255, 255, 255, .08);
+  /* new */
+  --color-border: rgba(255, 255, 255, .08);
   --color-hover: rgba(255, 255, 255, .15);
 
   /* Part 4 type */
@@ -4102,7 +4102,7 @@ figcaption {
     padding: var(--space-sm);
     background:
       linear-gradient(to bottom,
-       var(--color-phone),
+        var(--color-phone),
         var(--color-phone-2));
   }
 
@@ -4216,22 +4216,18 @@ figcaption {
    that makes each halo gently pulse.
 */
 
-
 @keyframes chapterHalo {
 
   0% {
-    transform: scale(1);
-    opacity: .5;
+    transform: translateX(0) scale(1);
   }
 
   50% {
-    transform: scale(1.25);
-    opacity: .9;
+    transform: translateX(10px) scale(1.1);
   }
 
   100% {
-    transform: scale(1);
-    opacity: .5;
+    transform: translateX(0) scale(1);
   }
 
 }
