@@ -60,3 +60,34 @@ photoButtons.forEach(button => {
             .classList.add("active");
     });
 });
+
+/*
+AI Assistance Note
+Created by Fer with Microsoft Copilot assistance.
+Date: 12/11/2026
+
+Prompt:
+"How can I make a photo change into another photo
+when a visitor taps it on my photography website?"
+
+The code was modified and implemented by Fer
+to allow the Storytelling image to switch between
+a 19th birthday cake and a 20th birthday cake.
+*/
+
+//Switch images when click to from 19 to 20
+const birthdayPhoto = document.getElementById("birthday-photo");
+if (birthdayPhoto) {
+    let showingTwenty = false;
+    birthdayPhoto.addEventListener("click", () => {
+        if (!showingTwenty) {
+            birthdayPhoto.src = "images2/cake_20_by_fer.JPG";
+            birthdayPhoto.alt = "Twentieth birthday cake";
+            showingTwenty = true;
+        } else {
+            birthdayPhoto.src = "images2/cake19_by_fer.JPG";
+            birthdayPhoto.alt = "Nineteenth birthday cake";
+            showingTwenty = false;
+        }
+    });
+}
